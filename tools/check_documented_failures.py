@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Check and count the documented-failure tables. Standard library only.
+
+Run from anywhere:  python3 tools/check_documented_failures.py
+Exit 0 if every check holds, 1 if any fails. It checks the tables against
+each other. It cannot tell whether a row is true: that is in the reports.
+"""
+import csv
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent / "matrices"
+FAMILIES = ("capacitors", "power_components", "resistors", "diodes", "transistors",
+            "inductors", "connectors", "sensors", "electromechanical", "integrated_circuits")
+COLUMNS = ["case_id", "subtype", "failure_mode", "event_summary", "source", "report_id",
+           "year", "country", "evidence", "report_phrase", "url"]
+EVIDENCE = {"CAUSE", "FAILURE FOUND", "CONTEXT", "HAZARD", "CLEARED", "DEFECT ONLY", "STUDY"}
+STATUS = {"CONFIRMED", "CORRECTED", "PARTLY", "COPY ONLY", "NOT REACHED"}
+PART_STATE = {"FAILED FIRST", "HURT BY SOMETHING ELSE", "HEALTHY, FED A BAD INPUT",
+              "HEALTHY, WRONG PLACE", "WRONG PART", "NOT THE PART", "NOT THERE",
+              "NO FAILURE", "UNDETERMINED", "VOID"}
+
+
+def read(path):
+    with open(path, newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
+def tally(values):
+    counts = Counter(values)
+    return " · ".join(f"{k} {counts[k]}" for k in sorted(counts, key=lambda k: (-counts[k], k)))
+
+
+def main():
+    problems = []
+    tables = {f: read(ROOT / f"documented_failures_{f}.csv") for f in FAMILIES}
+    checks = {r["case_id"]: r for r in read(ROOT / "documented_failures_checks.csv")}
+    autopsy = {r["case_id"]: r for r in read(ROOT / "documented_failures_autopsy.csv")}
+    moved = read(ROOT / "documented_failures_moved_out.csv")
+    added = read(ROOT / "documented_failures_additions.csv")
+    rows = [r for f in FAMILIES for r in tables[f]]
+    ids = [r["case_id"] for r in rows]
+
+    for case, count in Counter(ids + [r["case_id"] for r in moved + added]).items():
+        if count > 1:
+            problems.append(f"{case}: id used {count} times")
+    for r in rows:
+        case = r["case_id"]
+        if list(r) != COLUMNS:
+            problems.append(f"{case}: columns differ")
+        problems += [f"{case}: empty {c}" for c in COLUMNS if not (r[c] or "").strip()]
+        if r["evidence"] not in EVIDENCE:
+            problems.append(f"{case}: unknown evidence label {r['evidence']!r}")
+        if case not in checks or case not in autopsy:
+            problems.append(f"{case}: no check row or no autopsy row")
+            continue
+        if checks[case]["status"] not in STATUS:
+            problems.append(f"{case}: unknown status {checks[case]['status']!r}")
+        if autopsy[case]["part_state"] not in PART_STATE:
+            problems.append(f"{case}: unknown part_state {autopsy[case]['part_state']!r}")
+        problems += [f"{case}: empty autopsy {k}" for k, v in autopsy[case].items() if not v]
+        if checks[case]["status"] == "NOT REACHED" and autopsy[case]["part_state"] != "VOID":
+            problems.append(f"{case}: report not reached but part_state is filled")
+    problems += [f"{c}: check or autopsy row without a table row"
+                 for c in (set(checks) | set(autopsy)) - set(ids)]
+
+    by_id = {r["case_id"]: r for r in rows}
+    pairs = set()
+    for case, r in checks.items():
+        other = r["same_report"]
+        if other:
+            pairs.add(tuple(sorted((case, other))))
+            if checks.get(other, {}).get("same_report") != case:
+                problems.append(f"{case}: same_report {other} does not point back")
+            elif by_id[case]["report_id"] != by_id[other]["report_id"]:
+                problems.append(f"{case}: same_report {other} has another report number")
+
+    for f in FAMILIES:
+        note = (ROOT / "documentation" / f"documented_failures_{f}.md").read_text(encoding="utf-8")
+        for name, values in (("evidence", [r["evidence"] for r in tables[f]]),
+                             ("source", [r["source"] for r in tables[f]]),
+                             ("group", [checks[r["case_id"]]["group"] for r in tables[f] if r["case_id"] in checks]),
+                             ("check", [checks[r["case_id"]]["status"] for r in tables[f] if r["case_id"] in checks])):
+            if f"By {name}: {tally(values)}." not in note:
+                problems.append(f"{f} note: the {name} totals differ from the table")
+
+    print(f"{len(rows)} rows, {len(rows) - len(pairs)} separate reports, "
+          f"{len(moved)} moved out, {len(added)} added")
+    for f in FAMILIES:
+        print(f"  {f}: {len(tables[f])}")
+    print("evidence:  ", tally(r["evidence"] for r in rows))
+    print("check:     ", tally(r["status"] for r in checks.values()))
+    print("part_state:", tally(r["part_state"] for r in autopsy.values()))
+    for p in problems:
+        print("PROBLEM", p)
+    print("OK" if not problems else f"{len(problems)} problem(s)")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
