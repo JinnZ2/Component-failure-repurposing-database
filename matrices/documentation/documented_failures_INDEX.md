@@ -96,8 +96,8 @@ What became of the rows that came in as CAUSE:
 
 | now | rows |
 |---|---|
-| CAUSE | 117 |
-| FAILED HERE VOID | 76 |
+| CAUSE | 116 |
+| FAILED HERE VOID | 77 |
 | FAILED HERE NOT READ | 28 |
 | FAILED HERE NOT TIED | 22 |
 | FAILURE FOUND | 11 |
@@ -110,9 +110,22 @@ What became of the rows that came in as CAUSE:
 
 16 more rows say CAUSE that came in under another label. No CAUSE row rests on a guard alone, or on a report nobody opened.
 
-Arrows by tie: SHOWN 772 · NOT TIED 223 · VOID 180.
+Arrows by tie: SHOWN 777 · NOT TIED 225 · VOID 181.
 
-Arrows by how the tie was checked: WORDS HELD 562 · LOOKED 253 · READ EARLIER 210 · NOT READ 137 · NOT LOOKED 13.
+Arrows by how the tie was checked: WORDS HELD 582 · LOOKED 256 · READ EARLIER 195 · NOT READ 137 · NOT LOOKED 13.
+
+## What hid it
+
+`documented_failures_autopsy.csv` holds what kept each failure from being seen, where the report says so. ABSENCE: nothing was there to see it.
+PARTIAL: something was seen and taken for the whole, or for something else. PERFECT READING: a check said all was well and it was not.
+
+What hid it: READ, SILENT 175 · ABSENCE 64 · NOT OPENED 62 · PARTIAL 59 · PERFECT READING 38 · NOT ASKED 23.
+
+- Filled: 161. 58 have words matched letter for letter to the report text, 101 have words that came through a page reader, 2 were read earlier and the words were not kept.
+- READ, SILENT: 175. 106 of these reports were read by excerpt, in part or as a copy, so silence there is weaker.
+- NOT ASKED: 23. Opened earlier for the other fields; they could not be opened again for this one.
+- NOT OPENED: 62. Nobody has opened the report.
+- In 10 rows several gauges, tests or people agreed and shared a source: PWR-013, DIO-011, DIO-026, SEN-004, SEN-005, SEN-006, ELM-014, SW-017, SW-018, ROB-028. SEN-004 is the plain case: the report calls its three airspeed systems completely independent, and one ice reached all three.
 
 What another model family read, all at commit 485b15b, before the arrows: not in the sample 383 · GPT: excerpt 12 · GPT: excerpt; Gemini: excerpt 11 · NOT REVIEWED 8 · GPT: report 6 · GPT: report; Gemini: excerpt 1.
 The column `second_reader` in the checks file says it row by row. NOT REVIEWED marks a row that was in the review sample and that no other family opened.
@@ -131,10 +144,10 @@ The column `second_reader` in the checks file says it row by row. NOT REVIEWED m
 | robotics | 38 | 2 | 19 | 1 | 11 | 1 | 0 | 1 | 0 | 3 | 12 |
 | security_DRAFT | 7 | 3 | 0 | 2 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
 | sensors | 37 | 12 | 13 | 3 | 0 | 3 | 0 | 5 | 1 | 0 | 0 |
-| software | 28 | 15 | 6 | 1 | 0 | 2 | 0 | 4 | 0 | 0 | 3 |
+| software | 28 | 14 | 7 | 1 | 0 | 2 | 0 | 4 | 0 | 0 | 3 |
 | storage | 25 | 5 | 10 | 1 | 0 | 5 | 0 | 4 | 0 | 0 | 4 |
 | transistors | 23 | 11 | 7 | 0 | 0 | 1 | 0 | 3 | 1 | 0 | 3 |
-| **total** | 421 | 133 | 166 | 28 | 11 | 24 | 18 | 28 | 8 | 5 | 50 |
+| **total** | 421 | 132 | 167 | 28 | 11 | 24 | 18 | 28 | 8 | 5 | 50 |
 
 414 rows were received in thirteen families. 8 left the table they came in; the originals are kept whole in
 `matrices/documented_failures_moved_out.csv`. Six of them now sit in the software table, two in no table.

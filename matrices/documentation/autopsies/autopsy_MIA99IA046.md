@@ -24,7 +24,7 @@ both generators drop out; no electrical power
 | part_state | diodes: FAILED FIRST, hidden |
 | failed_first | battery and both diodes, together |
 | dead_since | before the flight. How long is not stated |
-| what_hid_it | the shorted diodes showed nothing in normal use (DERIVED). The cockpit meter read about 2 V high, which hid the weak battery |
+| what_hid_it | PERFECT READING: the cockpit meter read about 2 V high, which hid the weak battery. DERIVED: the shorted diodes showed nothing in normal use |
 | found_by | tests of both control units after the event |
 | left_open | why the diodes shorted |
 

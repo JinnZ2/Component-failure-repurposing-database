@@ -21,7 +21,7 @@ cabin side panel burns, then the whole cabin; pilot unhurt
 | part_state | capacitors: UNDETERMINED. Resistor: HURT BY SOMETHING ELSE |
 | failed_first | capacitors or diode; the report does not say which |
 | dead_since | not stated here. Cards on two earlier aircraft of the type had already burned the same way, both measured short across the capacitors |
-| what_hid_it | 0.28 A cannot trip the 5 A breaker, and the card had no fuse |
+| what_hid_it | READ, SILENT. The 5 A breaker and the missing fuse are what failed to stop it, not what hid it |
 | found_by | flammability tests on cards made to short, and the two burned cards |
 | left_open | which part shorted, which card started it, and which resistor type sat in the seat 4 card |
 

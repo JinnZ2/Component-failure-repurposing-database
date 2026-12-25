@@ -148,6 +148,41 @@ class TestDrawing(unittest.TestCase):
             self.assertEqual(bool(p["test"]), not p["can_the_checker_see_it"].startswith("no"), p["pattern"])
 
 
+class TestWhatHidIt(unittest.TestCase):
+    """Our own blank must not pass for a clean reading."""
+
+    @staticmethod
+    def cells(hid, words="VOID", shared="VOID"):
+        return {"what_hid_it": hid, "what_hid_it_words": words, "gauges_shared": shared}
+
+    def refused(self, word, source, *cells):
+        found = CHECK.hid_problems(self.cells(*cells), source)
+        self.assertTrue(any(word in f for f in found), found)
+
+    def test_answers_and_silences_that_hold(self):
+        said = '"no alarm sounded" | page 3 | matched to the report text'
+        for source, cells in (
+                (READ, ("ABSENCE: no alarm was fitted", said, "none named")),
+                (READ, ("PERFECT READING: all three agreed", said, "the same ice")),
+                (READ, ("READ, SILENT",)), (READ, ("NOT ASKED",)), (UNREAD, ("NOT OPENED",))):
+            self.assertEqual(CHECK.hid_problems(self.cells(*cells), source), [])
+
+    def test_an_unopened_report_is_not_silent(self):
+        self.refused("conditions_source says", UNREAD, "READ, SILENT")
+        self.refused("conditions_source says", UNREAD, "NOT ASKED")
+        self.refused("conditions_source says", READ, "NOT OPENED")
+
+    def test_an_answer_needs_its_words(self):
+        self.refused("words are missing", READ, "PARTIAL: seen once and left", "VOID", "none named")
+        self.refused("stand beside it", READ, "READ, SILENT", '"quiet" | page 1 | matched')
+        self.refused("gauges_shared", READ, "PARTIAL: seen once and left", '"it came back" | page 1 | x')
+
+    def test_free_text_and_an_empty_kind_are_refused(self):
+        self.refused("unknown what_hid_it", READ, "nobody looked")
+        self.refused("unknown what_hid_it", READ, "ABSENCE: ")
+        self.refused("unknown what_hid_it", READ, "VOID")
+
+
 class TestTables(unittest.TestCase):
     def test_tables_notes_and_index_agree(self):
         out = io.StringIO()

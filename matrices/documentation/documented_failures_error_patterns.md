@@ -54,6 +54,7 @@ on the right one, in `scenario_engine/tests/test_documented_failures.py`.
 - A guard never makes a row CAUSE by itself.
 - A shown arrow needs somebody to have read the report.
 - Gauges that share a source upstream count as one witness.
+- An answer to what hid a failure needs the report's words, and a report nobody opened can't be called silent.
 
 An agreement between readers, models included, is the same drawing: ask what sits upstream of all of them.
 

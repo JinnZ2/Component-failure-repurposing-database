@@ -35,6 +35,10 @@ PART_STATE = {"FAILED FIRST", "HURT BY SOMETHING ELSE", "HEALTHY, FED A BAD INPU
               "HEALTHY, WRONG PLACE", "WRONG PART", "NOT THE PART", "NOT THERE",
               "NO FAILURE", "UNDETERMINED", "VOID"}
 
+# What hid the failure. A blank of ours must not pass for a clean reading, so there are three kinds of nothing.
+HID_KINDS = ("ABSENCE", "PARTIAL", "PERFECT READING")
+HID_NOTHING = ("READ, SILENT", "NOT ASKED", "NOT OPENED")
+
 
 def read(path):
     with open(path, newline="", encoding="utf-8") as handle:
@@ -77,6 +81,31 @@ def arrow_problems(row, arrows, loops_table=False):
     return found
 
 
+def hid(cell):
+    """ABSENCE, PARTIAL, PERFECT READING, or which kind of nothing."""
+    kind, colon, text = cell.partition(": ")
+    if colon and kind in HID_KINDS and text.strip():
+        return kind
+    return cell if cell in HID_NOTHING else None
+
+
+def hid_problems(row, conditions_source):
+    """An answer needs its words. Silence needs a report that was opened."""
+    found, kind = [], hid(row["what_hid_it"])
+    words, shared = row["what_hid_it_words"], row["gauges_shared"]
+    if kind is None:
+        return [f"unknown what_hid_it {row['what_hid_it']!r}"]
+    if (kind == "NOT OPENED") != (conditions_source in fa.UNREAD):
+        found.append(f"what_hid_it says {kind}, conditions_source says {conditions_source}")
+    if kind in HID_KINDS and words == "VOID":
+        found.append("what_hid_it is answered and the report's words are missing")
+    if kind in HID_NOTHING and (words != "VOID" or shared != "VOID"):
+        found.append(f"what_hid_it says {kind} and words or a shared source stand beside it")
+    if kind in HID_KINDS and shared == "VOID":
+        found.append("gauges_shared must name the shared source or say none named")
+    return found
+
+
 def main():
     problems = []
     tables = {f: read(ROOT / f"documented_failures_{f}.csv") for f in FAMILIES}
@@ -111,6 +140,7 @@ def main():
             problems.append(f"{case}: unknown status {checks[case]['status']!r}")
         if autopsy[case]["part_state"] not in PART_STATE:
             problems.append(f"{case}: unknown part_state {autopsy[case]['part_state']!r}")
+        problems += [f"{case}: {p}" for p in hid_problems(autopsy[case], r["conditions_source"])]
         problems += [f"{case}: empty autopsy {k}" for k, v in autopsy[case].items() if not v]
         if checks[case]["status"] == "NOT REACHED" and autopsy[case]["part_state"] != "VOID":
             problems.append(f"{case}: report not reached but part_state is filled")
@@ -151,6 +181,9 @@ def main():
     index = (ROOT / "documentation" / "documented_failures_INDEX.md").read_text(encoding="utf-8")
     if f"Arrows by tie: {tally(a['tie'] for a in every)}." not in index:
         problems.append("index: the arrow totals differ from the table")
+    hidden = tally(hid(r["what_hid_it"]) or "unknown" for r in autopsy.values())
+    if f"What hid it: {hidden}." not in index:
+        problems.append("index: the totals for what hid it differ from the autopsy file")
     for f in FAMILIES + ("**total**",):
         part = rows if f == "**total**" else tables[f]
         counts = Counter(r["evidence"] for r in part)
@@ -173,6 +206,7 @@ def main():
         for r in cause))
     print("check:     ", tally(r["status"] for r in checks.values()))
     print("part_state:", tally(r["part_state"] for r in autopsy.values()))
+    print("what hid it:", hidden)
     for p in problems:
         print("PROBLEM", p)
     print("OK: the files agree with each other. No row was compared with its report here."

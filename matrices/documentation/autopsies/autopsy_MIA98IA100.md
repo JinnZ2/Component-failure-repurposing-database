@@ -25,7 +25,7 @@ main battery, already run down, is gone within a minute
 | failed_first | the field excitation return wire lug |
 | damaged_by | the loose wire. The maker's test showed that separating it makes CR17, CR3 and R3 fail |
 | dead_since | CR17: same event, after the lug. The battery was already run down; a faulty engine start switch was found later |
-| what_hid_it | the crew had one fault light. The report describes no cockpit sign that overvoltage was still there |
+| what_hid_it | READ, SILENT. The crew had one fault light, and the report says nothing about what hid the rest |
 | found_by | bench tests of both control units, and tests at the maker |
 | left_open | the first lug was not available to examine. The overvoltage passing to No. 2 is the maker's proposed scenario |
 

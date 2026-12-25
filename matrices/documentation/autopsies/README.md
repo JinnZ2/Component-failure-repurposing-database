@@ -12,7 +12,9 @@ Fill a field only from the report. Not in the report means VOID. Never fill one 
 | failed_first | the part or condition where the report's chain starts |
 | damaged_by | what reached this part, if it was not first |
 | dead_since | when it failed, if that was before the event |
-| what_hid_it | why nobody saw it before the event |
+| what_hid_it | what kept it from being seen, by the report. One of the forms below |
+| what_hid_it_words | the report's words, the place, and whether they were matched to the text |
+| gauges_shared | where several gauges, tests or people agreed and were wrong: what they had in common upstream. `none named` when the reader noted none |
 | found_by | test, teardown, telemetry or maker's statement |
 | left_open | what the report says it could not determine |
 
@@ -29,6 +31,22 @@ Fill a field only from the report. Not in the report means VOID. Never fill one 
 - **UNDETERMINED**: the report was read and does not say.
 - **VOID**: the report was not read far enough to say.
 
+## What hid it
+
+Three answers:
+
+- **ABSENCE**: nothing was there to see it. No gauge, no alarm, no test that asked, no record, out of sight.
+- **PARTIAL**: something was seen and taken for the whole, or for something else. It came and went, or the wrong part was blamed first.
+- **PERFECT READING**: a check, a gauge or a test said all was well, and it was not.
+
+Three kinds of nothing, kept apart so that our own blank cannot pass for a clean reading:
+
+- **READ, SILENT**: the report was read for this and does not say. On a row read by excerpt or in part that is weaker than on a whole report.
+- **NOT ASKED**: the report was opened for other fields, and could not be opened again for this one.
+- **NOT OPENED**: nobody has opened the report.
+
+What failed to stop a failure is not what hid it. A missing fuse goes in the arrows, as a guard.
+
 ## Changed from the first draft of the form
 
 - "Hurt by another part" became "hurt by something else", because water, heat and hands did much of it.
@@ -36,7 +54,7 @@ Fill a field only from the report. Not in the report means VOID. Never fill one 
 - `body` now needs the plant or site, not only the number.
 
 Every row's fields are in `matrices/documented_failures_autopsy.csv`. What led to what is in
-`matrices/documented_failures_arrows.csv`; the old `chain` field went there, one arrow for each step. Most of the longer fields there are still VOID: they were filled only where the report was read for them.
+`matrices/documented_failures_arrows.csv`; the old `chain` field went there, one arrow for each step. `dead_since`, `found_by` and `left_open` are still VOID in most rows: they were filled only where the report was read for them.
 
 ## First four
 

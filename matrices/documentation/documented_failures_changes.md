@@ -789,7 +789,7 @@ Why: The document is a Skylab lessons report of August 1974. The quote joined se
 
 ## IND-012
 
-Why: The quote is in the owner notice, not in the linked statement; link changed. No document read names a capacitor.
+Why: The quote is in the owner notice, not in the linked statement; link changed. No document read names a capacitor. The arcing is in the notice to dealers, RCMN-15V559-3656.
 
 - `event_summary`
   - was: Honda 2015 Fit: plug-top ignition coils may degrade; noise-suppression capacitors inside the coils may degrade, wires may overheat and melt; engine may stall
@@ -1072,11 +1072,11 @@ Why: Quote matches. No failure is reported, so CAUSE becomes DEFECT ONLY.
 
 ## SEN-033
 
-Why: The quote was only a title. The maker letter on the federal site was read: the failed sensors had brass bushings, not steel.
+Why: The quote was only a title. The maker letter on the federal site was read. It names two versions: brass bushings, dealt with in an earlier action, and steel bushings, which this notice replaces. The quote is about the brass ones.
 
 - `event_summary`
   - was: Chrysler minivans 2005-2006: front airbag crash sensors with Ultradur housings and steel bushings failed at higher rates in road-salt states; NHTSA investigation RQ09-003 led to recall 10V-008
-  - now: Chrysler minivans 2005-2006: front crash sensors molded in Ultradur with brass bushings cracked, leaked and corroded in the Salt Belt; the replacement uses steel bushings; the maker filed a customer satisfaction notice, not a safety defect
+  - now: Chrysler minivans 2005-2006: front crash sensors molded in Ultradur: the first version, with brass bushings, cracked, leaked and corroded in the Salt Belt; the next, with steel bushings, looked better at first and then failed there too, 29 percent projected in 15 years, and is what this notice replaces; the maker filed a customer satisfaction notice, not a safety defect
 - `report_phrase`
   - was: Defect investigation of front air bag crash sensor failure of Dodge vehicles
   - now: cracking, leaking, corroding and becoming inoperative in the Salt Belt
@@ -1229,7 +1229,7 @@ Why: Not tried: the publisher serves an empty page for its papers here. Laborato
 
 ## IC-015
 
-Why: The paper was not opened. Two space reference sites confirm the cause. It failed days after the July 1991 launch; 1992 was the year of the paper.
+Why: The paper was not opened. Two space reference sites confirm radiation and latch-up; the proton and the South Atlantic Anomaly are from the abstract of the paper only. It failed days after the July 1991 launch; 1992 was the year of the paper.
 
 - `year`
   - was: 1992

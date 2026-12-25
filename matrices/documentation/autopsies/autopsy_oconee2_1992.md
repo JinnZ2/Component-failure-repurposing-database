@@ -22,7 +22,7 @@ both 230 kV switchyard buses lock out; Unit 2 loses offsite power and trips
 | part_state | zener diodes: HEALTHY, FED A BAD INPUT |
 | failed_first | the charger |
 | dead_since | charger: not stated. Diodes: they never failed |
-| what_hid_it | a 1979 letter from the relay maker described this. The change was identified and not made. A similar event at Vermont Yankee in April 1991 was screened out |
+| what_hid_it | PARTIAL: a 1979 letter from the relay maker described this. The change was identified and not made. A similar event at Vermont Yankee in April 1991 was screened out |
 | found_by | inspection team, voltage measurements, and a test of the modified circuit |
 | left_open | which part inside the charger made the voltage swing. A cracked solder lead on a capacitor in its reference circuit was found afterward |
 
