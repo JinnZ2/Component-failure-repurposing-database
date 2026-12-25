@@ -1,5 +1,9 @@
 # Documented power-component failures — family 2
 
+This is the corrected copy. The file as received is an earlier commit in the history of this path.
+The table and note were found and written by another model; the checks and corrections are by Claude, 2026-12-24.
+A row count given in the lines below is the count as received.
+
 Status: second family, same method as `documented_failures_capacitors.md`.
 Written 2026-12-25 (UTC). 57 rows.
 
@@ -11,20 +15,21 @@ Family: the three power-component specs in `components/power_components/`
 (power diodes, power transformers, voltage regulators). Same columns and
 evidence labels as the capacitor file.
 
-## Counts (DERIVED from the 57 CSV rows)
+## Counts (computed from the 57 CSV rows by tools/check_documented_failures.py)
 
-By evidence: CAUSE 42 · HAZARD 10 · CONTEXT 3 · FAILURE FOUND 2.
+By evidence: CAUSE 38 · HAZARD 9 · FAILURE FOUND 6 · CONTEXT 3 · CLEARED 1.
 
-By subtype group: transformer 23 · voltage regulator 19 · power diode / rectifier 15.
+By source: NRC LER 18 · NTSB 12 · OSHA 10 · NHTSA 5 · BSEE 4 · NRC PNO 3 · NRC Event Notification 2 · CSB 1 · NHTSA TSB 1 · NRC Special Report 1.
 
-By source: NRC LER 18 · NTSB 12 · OSHA 10 · NHTSA 5 · BSEE 4 · NRC PNO 2 ·
-NRC Event Notification 2 · NRC event report 1 · NRC Special Report 1 · CSB 1 ·
-NHTSA TSB 1.
+By group: transformer 23 · voltage regulator 19 · power diode / rectifier 15.
+
+By check: CONFIRMED 26 · CORRECTED 20 · NOT REACHED 10 · COPY ONLY 1.
 
 ## Failure modes seen (DERIVED)
 
 Transformers
-- internal winding fault -> tank rupture -> oil/gas fire (NRC LER 15-004-00, 05-002-00; 2021-001-00; PNO-I-10-006; PNO-II-81-48; 2000-05-15; 2004-06-18; Brunswick 2000)
+- first reported as an explosion, corrected the same day: transformer intact, fault in the 12 kV buswork (PWR-005, 2000-05-15)
+- internal winding fault -> tank rupture -> oil/gas fire (NRC LER 15-004-00, 05-002-00; 2021-001-00; PNO-I-10-006; PNO-II-81-48; 2004-06-18; Brunswick 2000)
 - moisture -> insulation failure -> short circuit on re-energising (BSEE 2009 Transocean)
 - secondary make-up box arc at diode-bank connection -> oil fire (BSEE 2011)
 - primary-to-secondary winding fault -> arc flash (BSEE 2007)
@@ -76,3 +81,12 @@ Voltage regulators
 Same four steps as the capacitor note: list subtypes from `components/<family>/`,
 query the databases, one row per incident with an evidence label and a quoted
 phrase, recount with a script.
+
+## Checked against the reports (Claude, 2026-12-24)
+
+Each row's result is in `matrices/documented_failures_checks.csv`, the autopsy fields are in
+`matrices/documented_failures_autopsy.csv`, and every changed cell is in
+`documented_failures_changes.md`.
+
+- Not reached: PWR-015, PWR-016, PWR-018, PWR-019, PWR-022, PWR-023, PWR-042, PWR-045, PWR-046, PWR-047.
+- Read only in part, or only as a copy or abstract: PWR-024.

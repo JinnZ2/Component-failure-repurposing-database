@@ -1,5 +1,9 @@
 # Documented sensor failures — family 8
 
+This is the corrected copy. The file as received is an earlier commit in the history of this path.
+The table and note were found and written by another model; the checks and corrections are by Claude, 2026-12-24.
+A row count given in the lines below is the count as received.
+
 Status: eighth family, same method as the earlier files. Written 2026-12-25 (UTC). 37 rows.
 
 Files: `documented_failures_sensors.csv` (37 rows) and this note.
@@ -9,41 +13,33 @@ Suggested placement: `matrices/documented_failures_sensors.csv` and
 Family: the five sensor specs in `components/sensors/` (chemical, magnetic,
 optical, pressure, temperature). Same columns and evidence labels.
 
-## Counts (DERIVED from the 37 CSV rows)
+## Counts (computed from the 37 CSV rows by tools/check_documented_failures.py)
 
-By evidence: CAUSE 26 · FAILURE FOUND 9 · CONTEXT 2.
+By evidence: CAUSE 18 · FAILURE FOUND 10 · STUDY 5 · CONTEXT 3 · DEFECT ONLY 1.
 
-By subtype group (level transmitters counted with pressure sensors, since they
-are differential-pressure cells):
+By source: NRC LER 11 · NTSB 8 · NHTSA 6 · NASA NTRS 3 · BSEE 2 · CSB 2 · NASA LLIS 2 · NASA NTRS (Apollo experience report) 1 · NHTSA ODI 1 · NTSB response 1.
 
-| group | rows |
-|---|---|
-| pressure / level / air data sensor | 16 |
-| temperature sensor (RTD, thermocouple) | 6 |
-| position / accelerometer sensor (crank, cam, crash, seat) | 5 |
-| optical / smoke detector | 4 |
-| chemical / gas sensor | 4 |
-| magnetic / position switch (Hall) | 2 |
+By group: pressure / level / air data sensor 16 · position / accelerometer sensor 6 · temperature sensor 6 · chemical / gas sensor 4 · optical / smoke detector 4 · magnetic / position switch 1.
 
-By source: NRC LER 11 · NTSB 8 · NHTSA 6 · NASA NTRS 3 · NASA LLIS 2 · CSB 2 ·
-BSEE 2 · NTSB response 1 · NASA NTRS (Apollo experience report) 1 · NHTSA ODI 1.
+By check: CORRECTED 18 · CONFIRMED 14 · NOT REACHED 2 · PARTLY 2 · COPY ONLY 1.
 
 ## Failure modes seen (DERIVED)
 
 Pressure / level / air data
-- pitot / air data icing -> unreliable airspeed (NTSB NYC05MA083, DCA09IA064, DCA03IA005, AAR-75-13)
-- AOA sensor vane separation (bird) -> erroneous AOA (NTSB response, Ethiopian 302)
+- pitot / air data icing or blockage -> unreliable airspeed (NTSB NYC05MA083, DCA09IA064, DCA03IA005;
+  in AAR-75-13 the pitot heaters had not been switched on)
+- erroneous AOA, cause disputed: vane struck off by a bird (NTSB) or heater power fault (Ethiopian report) (Ethiopian 302)
 - sensor bellows / diaphragm / spring failure (NRC LER 82-026, 82-034, 93-004-01)
 - conductive particulates in fill fluid -> level transmitter high (NRC LER 95-002-00)
 - strain gauge non-linearity / drift (NRC LER 79-020, 81-019)
 - water condensation in transmitter (NRC LER 81-035)
 - loose resistor on terminal block (NRC LER 83-040)
 - strain gauge shifts, non-ohmic strain gauges (NASA Apollo LM)
-- sensor froze during ascent (NASA STS-91)
-- pressure transducer failure (NASA LLIS 1380)
+- viton left in after a leak check -> sensor reading froze during ascent (NASA STS-91)
+- pressure transducer burst: its silicone fill oil reacted with the oxidiser (NASA LLIS 1380)
 
 Temperature
-- RTD connection embrittlement (NRC LER 85-005-00)
+- RTD connection embrittlement (NRC LER 86-005-00)
 - RTD failed -> false high temperature -> manual trip (NRC LER 06-003-00)
 - RTD thermal contact loss -> slow response (NRC LER 92-008-00)
 - RTD failures from thermally-induced stress (NASA LLIS 1581)
@@ -59,7 +55,7 @@ Chemical / gas
 - H2S sensors not communicating with the alarm panel (CSB Aghorn)
 - LEL detectors poisoned by silicone -> unresponsive (CSB AB Specialty)
 - gas detectors non-operable / failed bump test (BSEE Safety Alert 328)
-- gas detection system did not alarm (BSEE Atlantis 2018)
+- detectors bypassed or too far away, no alarm (BSEE Atlantis 2018)
 
 Position / accelerometer / Hall
 - crankshaft position sensor overheating (NHTSA 07V-527)
@@ -82,7 +78,7 @@ Position / accelerometer / Hall
 ## PROPOSED — failure modes inferred (no single named case)
 
 1. Sensor drift over life without a calibration reference (basis: NRC LER 81-019, 79-020).
-2. Open circuit in a sensor lead from vibration (basis: Apollo CSM report).
+2. Open circuit in a sensor lead (basis: Apollo CSM report, which says open connections; vibration is not in it).
 3. Chemical sensor poisoning by a process contaminant (basis: CSB AB Specialty).
 4. Sensor element fouling / contamination by moisture (basis: NRC LER 81-035).
 5. Temperature sensor self-heating error (from the repo's sensor spec; no incident found).
@@ -92,3 +88,12 @@ Position / accelerometer / Hall
 Same four steps: list subtypes from `components/<family>/`, query the databases,
 one row per incident with an evidence label and a quoted phrase, recount with a
 script.
+
+## Checked against the reports (Claude, 2026-12-24)
+
+Each row's result is in `matrices/documented_failures_checks.csv`, the autopsy fields are in
+`matrices/documented_failures_autopsy.csv`, and every changed cell is in
+`documented_failures_changes.md`.
+
+- Not reached: SEN-001, SEN-002.
+- Read only in part, or only as a copy or abstract: SEN-012, SEN-016, SEN-029.

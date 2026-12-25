@@ -1,5 +1,9 @@
 # Documented resistor failures — family 3
 
+This is the corrected copy. The file as received is an earlier commit in the history of this path.
+The table and note were found and written by another model; the checks and corrections are by Claude, 2026-12-24.
+A row count given in the lines below is the count as received.
+
 Status: third family, same method as `documented_failures_capacitors.md`.
 Written 2026-12-25 (UTC). 29 rows.
 
@@ -11,16 +15,15 @@ Family: the five resistor specs in `components/resistors/` (carbon film, metal
 film, potentiometers, thermistors, wire wound). Same columns and evidence
 labels as the other two files.
 
-## Counts (DERIVED from the 29 CSV rows)
+## Counts (computed from the 29 CSV rows by tools/check_documented_failures.py)
 
-By evidence: CAUSE 21 · FAILURE FOUND 5 · CONTEXT 2 · HAZARD 1.
+By evidence: CAUSE 19 · FAILURE FOUND 6 · CONTEXT 2 · DEFECT ONLY 1 · HAZARD 1.
 
-By subtype group: film / general resistor 15 · potentiometer 8 · thermistor 3 ·
-resistor bank 2 · wire-wound resistor 1.
+By source: NRC LER 8 · NTSB 7 · NASA NTRS 2 · NRC Special Report 2 · AAIB 1 · BSEE 1 · DOE ORPS (OSTI) 1 · ICIJ Medical Devices Database 1 · NASA LLIS 1 · NRC Part 21 1 · NRC RO 1 · NRC technical review 1 · OSHRC 1 · Technical Safety BC 1.
 
-By source: NRC LER 8 · NTSB 7 · NASA NTRS 2 · NRC Special Report 2 · DOE ORPS 1 ·
-Technical Safety BC 1 · NASA LLIS 1 · NRC RO 1 · NRC Part 21 1 · NRC technical
-review 1 · AAIB 1 · ICIJ Medical Devices Database 1 · OSHRC 1 · BSEE 1.
+By group: film / general resistor 14 · potentiometer 8 · thermistor 3 · resistor bank 2 · wire-wound resistor 2.
+
+By check: CONFIRMED 16 · CORRECTED 11 · COPY ONLY 1 · NOT REACHED 1.
 
 ## Failure modes seen (DERIVED)
 
@@ -79,3 +82,12 @@ Thermistors
 Same four steps as before: list subtypes from `components/<family>/`, query the
 databases, one row per incident with an evidence label and a quoted phrase,
 recount with a script.
+
+## Checked against the reports (Claude, 2026-12-24)
+
+Each row's result is in `matrices/documented_failures_checks.csv`, the autopsy fields are in
+`matrices/documented_failures_autopsy.csv`, and every changed cell is in
+`documented_failures_changes.md`.
+
+- Not reached: RES-013.
+- Read only in part, or only as a copy or abstract: RES-026.
