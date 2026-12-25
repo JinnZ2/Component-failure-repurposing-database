@@ -23,9 +23,9 @@ inductor/transformer failure studies.
 
 ## Counts (computed from the 16 CSV rows by tools/check_documented_failures.py)
 
-By evidence: CAUSE 7 · FAILURE FOUND 4 · FAILED HERE 3 · CONTEXT 1 · STUDY 1.
+By evidence: CAUSE 9 · FAILED HERE 4 · CONTEXT 1 · FAILURE FOUND 1 · STUDY 1.
 
-By conditions: named 12 · VOID 3 · NOT READ 1.
+By conditions: named 10 · NOT READ 3 · VOID 2 · NOT TIED 1.
 
 By source: NTSB 6 · NHTSA 3 · NRC LER 2 · DRDC scientific letter 1 · LANL investigation report (DOE) 1 · NASA (Marshall / NAFP) 1 · NASA NEPP 1 · NASA NTRS 1.
 

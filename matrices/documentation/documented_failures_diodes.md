@@ -23,9 +23,9 @@ DIO-014 = PWR-024, DIO-015 = PWR-025, DIO-016 = PWR-026. Count them once. Read t
 
 ## Counts (computed from the 28 CSV rows by tools/check_documented_failures.py)
 
-By evidence: FAILED HERE 12 · CAUSE 9 · FAILURE FOUND 3 · CONTEXT 2 · DEFECT ONLY 1 · STUDY 1.
+By evidence: FAILED HERE 17 · CAUSE 6 · CONTEXT 2 · DEFECT ONLY 1 · FAILURE FOUND 1 · STUDY 1.
 
-By conditions: named 15 · VOID 11 · NOT READ 2.
+By conditions: named 11 · VOID 9 · NOT READ 7 · NOT TIED 1.
 
 By source: NRC LER 8 · NTSB 7 · NASA LLIS 2 · NASA NTRS 2 · NHTSA 2 · BEA 1 · Bell Labs (industry) 1 · Conference paper in NRC files (Oconee) 1 · DOE / Sandia (OSTI) 1 · FAA SDR 1 · NASA GRC (AIAA) 1 · NASA NEPP 1.
 

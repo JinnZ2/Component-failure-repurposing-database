@@ -15,9 +15,9 @@ hard drives, optical media, SD cards). Same columns and evidence labels.
 
 ## Counts (computed from the 25 CSV rows by tools/check_documented_failures.py)
 
-By evidence: FAILURE FOUND 7 · CONTEXT 5 · FAILED HERE 5 · CAUSE 4 · STUDY 4.
+By evidence: FAILED HERE 10 · CAUSE 5 · CONTEXT 5 · STUDY 4 · FAILURE FOUND 1.
 
-By conditions: named 11 · VOID 10 · NOT READ 4.
+By conditions: named 10 · NOT READ 9 · VOID 5 · NOT TIED 1.
 
 By source: NRC LER 10 · NASA NEPP 3 · NTSB 3 · NASA NTRS 2 · NHTSA TSB 2 · NTSB docket 2 · NASA LLIS 1 · NHTSA 1 · NHTSA ODI 1.
 

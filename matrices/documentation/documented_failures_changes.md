@@ -1,7 +1,7 @@
 # Changes made to the documented-failure tables
 
 Every cell that differs from the files as received, and why. Checked and changed by Claude, 2026-12-24.
-322 cells in 182 rows. Labels changed from CAUSE to FAILED HERE by the conditions rule are not listed cell by cell: `evidence_as_received` holds the old label in every row. The received files are the earlier commits marked "as received" on these paths.
+281 cells in 168 rows. The labels CAUSE, FAILED HERE and FAILURE FOUND and the `conditions` cells are worked out from the arrows and are not listed here: `evidence_as_received` holds the old label in every row. The received files are the earlier commits marked "as received" on these paths.
 
 How the reports were read. For 131 rows the whole agency file (NTSB, NHTSA, BSEE, CSB, NASA) was downloaded and the quote was found in it: 122 by script, 9 by eye where the file is a scan, a picture or split by a footnote. "Read in the agency file" means the analysis and findings were read there, not every page. The rest were read through a page reader that returns excerpts, not end to end; about 60 of those were opened a second time and asked only for what led to the failure.
 Many of the older reports are poor scans. A quote marked as matching was seen in the reader's excerpt.
@@ -10,7 +10,7 @@ Rows moved to `matrices/documented_failures_moved_out.csv` are listed at the end
 
 ## CAP-001
 
-Why: Report says the capacitors were ceramic. Probable cause is the card design, so CAUSE becomes FAILURE FOUND. Subtype and summary corrected.
+Why: Report says the capacitors were ceramic. Probable cause is the card design. Subtype and summary corrected.
 
 - `subtype`
   - was: Input filter capacitor (type not stated)
@@ -21,9 +21,6 @@ Why: Report says the capacitors were ceramic. Probable cause is the card design,
 - `event_summary`
   - was: Cirrus SF50 on ground, Santa Monica: 4 parallel input filter capacitors in an audio interface card shorted; current-limiting resistor overheated, fire destroyed the cabin
   - now: Cirrus SF50 on ground, Santa Monica: an audio interface card shorted at its input filter capacitors or reference diode; the wire-wound current-limiting resistor overheated and the fire destroyed the cabin; same report as RES-012
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 
 ## CAP-003
 
@@ -87,14 +84,11 @@ Why: No capacitor failed: "to replace the 6 capacitors prior to their failure". 
 
 ## CAP-025
 
-Why: Report title and cause name the capacitor, so FAILURE FOUND becomes CAUSE. The part sat in the flow indicating controller. Report says electrolytic, not aluminum.
+Why: Report title and cause name the capacitor. The part sat in the flow indicating controller. Report says electrolytic, not aluminum.
 
 - `event_summary`
   - was: Quad Cities: Safe Shutdown Makeup Pump tripped in quarterly test; electrolytic capacitor in the flow switch failed
   - now: Quad Cities: Safe Shutdown Makeup Pump inoperable; electrolytic capacitor C23 in the flow indicating controller failed from age
-- `evidence`
-  - was: FAILURE FOUND
-  - now: CAUSE
 
 ## CAP-026
 
@@ -166,14 +160,6 @@ Why: Quote matches. The filing lists no failures in the field, so CAUSE becomes 
 - `evidence`
   - was: CAUSE
   - now: DEFECT ONLY
-
-## CAP-035
-
-Why: Quote matches. This is the supplier filing behind the other three: one defect, four rows. The filing leaves the cause line blank and says root cause work goes on, so CAUSE becomes FAILURE FOUND.
-
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 
 ## CAP-038
 
@@ -292,39 +278,25 @@ Why: Report number was the NRC file number; the notice is PNO-II-00-039.
 
 ## PWR-011
 
-Why: The full sentence puts the cause on fuse sizing. CAUSE becomes FAILURE FOUND; quote completed.
+Why: The full sentence puts the cause on fuse sizing. Quote completed.
 
 - `failure_mode`
   - was: Fault between primary and secondary winding -> arc flash
   - now: Fuses not sized for the short circuit -> primary to secondary winding fault -> arc flash
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 - `report_phrase`
   - was: a short circuit ... the fault between the primary and secondary winding of the transformer may not have developed
   - now: the fuses would have been sized to melt/blow at the short-circuit current, and the fault between the primary and secondary winding of the transformer may not have developed
 
 ## PWR-012
 
-Why: Probable cause names the pump and the breakers. CAUSE becomes FAILURE FOUND.
+Why: Probable cause names the pump and the breakers.
 
 - `failure_mode`
   - was: Overheating -> fire
   - now: Pump fault and breakers that did not trip -> transformer overheated -> fire
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 - `event_summary`
   - was: Well B-12 ESP: 480 VAC transformer on the pump's VSD unit overheated and caught fire; breaker did not trip
   - now: Well B-12 ESP: operator believes the pump grounded out and the breakers did not trip; the 480 VAC transformer on the pump's VSD unit overheated and caught fire
-
-## PWR-014
-
-Why: Report: the cause of the explosion was internal failure. HAZARD becomes CAUSE. 1992 is the year the inspection opened.
-
-- `evidence`
-  - was: HAZARD
-  - now: CAUSE
 
 ## PWR-020
 
@@ -363,11 +335,8 @@ Why: Quote and date match. Plant and the undetermined cause added.
 
 ## PWR-029
 
-Why: Report: cause could not be conclusively determined. CAUSE becomes FAILURE FOUND. A capacitor shorted as well, so it bears on both families. Report number not legible in the scan.
+Why: Report: cause could not be conclusively determined. A capacitor shorted as well, so it bears on both families. Report number not legible in the scan.
 
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 - `event_summary`
   - was: Critical control room power inverter failed; shorted diode, shorted capacitor and two blown fuses; momentary loss of 120 V regulated power
   - now: D.C. Cook 1: critical control room power inverter failed; shorted diode, shorted capacitor and two blown fuses; cause could not be conclusively determined
@@ -385,7 +354,7 @@ Why: The diode did not cause the loss of offsite power. Failure mode and summary
 
 ## PWR-034
 
-Why: Root cause is the control board. CAUSE becomes FAILURE FOUND. The quote was not in the report; replaced.
+Why: Root cause is the control board. The quote was not in the report; replaced.
 
 - `failure_mode`
   - was: Shorted SCR -> inverter failure
@@ -393,9 +362,6 @@ Why: Root cause is the control board. CAUSE becomes FAILURE FOUND. The quote was
 - `event_summary`
   - was: ECCS Division I instrumentation inoperable; cleared fuse, shorted SCR and failed inverter control board in the ECCS Division I ATU inverter
   - now: Browns Ferry 3: ECCS Division I instrumentation inoperable; cleared fuse, shorted SCR and failed inverter control board found; root cause given as the control board
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 - `report_phrase`
   - was: Cleared fuse, shorted SCR & failed inverter control board was replaced in ECCS Division I ATU Inverter.
   - now: a shorted silicon control rectifier
@@ -410,22 +376,16 @@ Why: Quote matches. Mostly diesel trucks, which the row left out; summary correc
 
 ## PWR-041
 
-Why: Probable cause is the landing gear, with electrical failure as a factor. CAUSE becomes FAILURE FOUND.
+Why: Probable cause is the landing gear, with electrical failure as a factor.
 
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 - `event_summary`
   - was: Piper PA-32R-300: postaccident examination revealed the voltage regulator failed, leading to loss of electrical power
   - now: Piper PA-32R-300: probable cause was an unlocked landing gear, with an electrical system failure as a factor; the voltage regulator was found failed
 
 ## PWR-043
 
-Why: The report findings list the voltage regulator as failed. FAILURE FOUND becomes CAUSE; quote replaced with a clearer one.
+Why: The report findings list the voltage regulator as failed. Quote replaced with a clearer one.
 
-- `evidence`
-  - was: FAILURE FOUND
-  - now: CAUSE
 - `failure_mode`
   - was: Discrepancies in both regulators -> total electrical failure
   - now: Both regulators failed -> total electrical failure
@@ -440,14 +400,6 @@ Why: Read in the agency file. Quote matches. The regulator itself is not reporte
 - `subtype`
   - was: Voltage regulator (generator output)
   - now: Output connection at the generator voltage regulator
-
-## PWR-046
-
-Why: Read in the agency file. Quote matches. Probable cause is the decision to land; the regulator is a factor, so CAUSE becomes FAILURE FOUND.
-
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 
 ## PWR-047
 
@@ -503,11 +455,8 @@ Why: Quote and date match. The report calls it wire-wound; group corrected.
 
 ## RES-010
 
-Why: Probable cause is the pump shaft. CAUSE becomes FAILURE FOUND.
+Why: Probable cause is the pump shaft.
 
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 - `event_summary`
   - was: Electric boost pump would not operate on the low-boost switch setting due to a malfunctioning resistor
   - now: Electric boost pump would not run on the low-boost setting because its resistor was open; probable cause of the engine power loss was air entering through a worn pump shaft
@@ -525,14 +474,11 @@ Why: The event was 12 November 2021, not 2022.
 
 ## RES-012
 
-Why: Probable cause is the card design. CAUSE becomes FAILURE FOUND, same as CAP-001. Quote made word for word.
+Why: Probable cause is the card design. Quote made word for word.
 
 - `failure_mode`
   - was: Overheated wire-wound resistor -> open flame
   - now: Card short -> overheated wire-wound resistor -> open flame
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 - `event_summary`
   - was: Cirrus SF50: after an input capacitor short, the wire-wound current-limiting resistor kept heating and produced an open flame that consumed the cabin; thick-film type would self-extinguish
   - now: Cirrus SF50: after a short at the input filter capacitors or reference diode, the wire-wound current-limiting resistor kept heating and produced an open flame that consumed the cabin; probable cause was the card design; same report as CAP-001
@@ -636,18 +582,10 @@ Why: The link is a conference paper. The NRC team report says the zeners conduct
   - now: Zener diodes conducted on overvoltage as built -> loss of offsite power
 - `event_summary`
   - was: Oconee 2: battery charger without battery produced up to 200 VDC; breaker failure relay zener diodes passed spurious signals, tripping both 230 kV switchyard buses; reactor trip
-  - now: Oconee 2: a failing battery charger, in service with no battery connected, put out 70 to 215 VDC; zener diodes in the breaker failure circuits conducted and tripped both 230 kV switchyard buses; reactor trip; no diode is reported failed
+  - now: Oconee 2: a failing battery charger, in service with no battery connected, put out about 70 to over 200 VDC; zener diodes in the breaker failure circuits conducted and tripped both 230 kV switchyard buses; reactor trip; no diode is reported failed
 - `evidence`
   - was: CAUSE
   - now: CONTEXT
-
-## DIO-010
-
-Why: Quote and date match. Probable cause names the control unit, not the diode, so CAUSE becomes FAILURE FOUND.
-
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 
 ## DIO-013
 
@@ -793,33 +731,14 @@ Why: The site put up a robot check, so it was left. A study by its own wording: 
 
 ## TRN-023
 
-Why: Probable cause field reads: Internal component failure. Buss Insulator. CAUSE becomes FAILURE FOUND.
+Why: Probable cause field reads: Internal component failure. Buss Insulator.
 
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 - `failure_mode`
   - was: SCR failure -> arc flash fire
   - now: Buss insulator failure in the SCR cabinet -> arc flash fire
 - `event_summary`
   - was: Shell Perdido Spar: arc flash fire in the SCR house when a silicon controlled rectifier failed; cement unit panel lost power; well secured in 4 minutes
   - now: Shell Perdido Spar: arc flash fire in the SCR house; the report says an SCR failed and gives the probable cause as a buss insulator in SCR cabinet 1; cement unit panel lost power; well secured in 4 minutes
-
-## IND-002
-
-Why: Read in the agency file. Quote matches. Probable cause names the ignition system, not the coils, so CAUSE becomes FAILURE FOUND.
-
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
-
-## IND-005
-
-Why: Quote and date match. Probable cause names the ignition system, an air leak and a stall, not the coil, so CAUSE becomes FAILURE FOUND.
-
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 
 ## IND-006
 
@@ -831,11 +750,8 @@ Why: Read in the agency file. The coil is not reported failed; its lead came off
 
 ## IND-008
 
-Why: Quote sense and date match. The report puts the root cause on the surge suppressor, so CAUSE becomes FAILURE FOUND.
+Why: Quote sense and date match. The report puts the root cause on the surge suppressor.
 
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 - `failure_mode`
   - was: Overload -> windings burned and faulted -> reactor trip
   - now: Surge suppressor in the voltage regulator failed -> transformer overloaded -> windings burned and faulted -> reactor trip
@@ -892,22 +808,16 @@ Why: Read in the agency file. Quote matches. A passenger reported flames; the fl
 
 ## CON-002
 
-Why: Read in the agency file. Quote matches. Probable cause is the crew flying with a known fault and rejecting the takeoff late; the connector is a contributing factor, so CAUSE becomes FAILURE FOUND.
+Why: Read in the agency file. Quote matches. Probable cause is the crew flying with a known fault and rejecting the takeoff late; the connector is a contributing factor.
 
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 - `event_summary`
   - was: Cessna 560XL, Wheeling: aft fairing feedthru connector pin Y unseated (pushed back) about 0.100 in; arcing marks; horizontal stabilizer could not be repositioned; runway overrun
   - now: Cessna 560XL, Wheeling: pin in the aft fairing feedthru connector unseated (pushed back), with arcing marks; horizontal stabilizer could not be repositioned; two warnings came on and the crew went ahead; the takeoff was rejected late and the aircraft ran off the runway
 
 ## CON-005
 
-Why: Read in the agency file. Quote matches. Probable cause is maintenance not following the manual, so CAUSE becomes FAILURE FOUND. The event was 8 November 1998. The name Chandler is not in the report; removed.
+Why: Read in the agency file. Quote matches. Probable cause is maintenance not following the manual. The event was 8 November 1998. The name Chandler is not in the report; removed.
 
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 - `year`
   - was: 1999
   - now: 1998
@@ -1016,11 +926,8 @@ Why: Count matches. The quoted words were not on the page linked; replaced.
 
 ## CON-029
 
-Why: The quote is real, but the root cause is a leaking check valve, so CAUSE becomes FAILURE FOUND.
+Why: The quote is real, but the root cause is a leaking check valve.
 
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 - `failure_mode`
   - was: Parted wire in multi-pin connector -> BOP released
   - now: Leaking check valve in the lock circuit -> connector released; parted wire at the multi-pin connector also found
@@ -1041,14 +948,11 @@ Why: The quote was about a maker bulletin; replaced with the probable cause. No 
 
 ## SEN-003
 
-Why: Quote matches. Event was 20 October 2002. Probable cause names the handling of the stall, so CAUSE becomes FAILURE FOUND.
+Why: Quote matches. Event was 20 October 2002. Probable cause names the handling of the stall.
 
 - `year`
   - was: 2003
   - now: 2002
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 
 ## SEN-004
 
@@ -1066,11 +970,8 @@ Why: The linked file has no readable text; the same report on the FAA site was r
 
 ## SEN-005
 
-Why: Quote matches, but it is one side. Only part of the Ethiopian report could be read: it says the sensor heater lost power. Its findings pages were out of reach; the rest of its position is taken from the NTSB letter. CAUSE becomes FAILURE FOUND.
+Why: Quote matches, but it is one side. Only part of the Ethiopian report could be read: it says the sensor heater lost power. Its findings pages were out of reach; the rest of its position is taken from the NTSB letter.
 
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 - `failure_mode`
   - was: Vane separation (foreign object impact) -> erroneous AOA output
   - now: Erroneous AOA output; two authorities disagree on why
@@ -1085,14 +986,6 @@ Why: Quote matches. The report number is 86-005-00, event 18 March 1986.
 - `report_id`
   - was: 85-005-00
   - now: 86-005-00
-
-## SEN-020
-
-Why: Quote matches. The report says the cause was still being looked into, so CAUSE becomes FAILURE FOUND.
-
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 
 ## SEN-021
 
@@ -1169,14 +1062,6 @@ Why: Quote matches. Five sensors and one tape recorder failed; the report is dat
   - was: Apollo CSM instrumentation: six flight failures (Apollo 7-11) including thermocouple read zero, temperature drifted 6%, pressure failed at lift-off; probably open connections
   - now: Apollo CSM instrumentation: six flight failures on Apollo 7 to 10, five of them sensors and one a tape recorder; three sensors failed completely, probably from open connections; two drifted, probably from a resistor or other component changing value
 
-## SEN-031
-
-Why: Quote and count match. The part at fault is a connector, so CAUSE becomes FAILURE FOUND.
-
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
-
 ## SEN-032
 
 Why: Quote matches. No failure is reported, so CAUSE becomes DEFECT ONLY.
@@ -1199,21 +1084,10 @@ Why: The quote was only a title. The maker letter on the federal site was read: 
   - was: https://www.carproblemzoo.com/docdef/invrq09003.php
   - now: https://static.nhtsa.gov/odi/rcl/2010/RCDNN-10V008-6662.pdf
 
-## SEN-034
-
-Why: Matches. The CSB calls it likely contributing, so CAUSE becomes FAILURE FOUND.
-
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
-
 ## SEN-035
 
-Why: The quote joined two passages. Company staff, not the CSB, gave silicone as the reason. The detectors also stood in another area, so CAUSE becomes FAILURE FOUND.
+Why: The quote joined two passages. Company staff, not the CSB, gave silicone as the reason. The detectors also stood in another area.
 
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 - `report_phrase`
   - was: the two gas detectors had failed; they had unresponsive sensors ... exposure to silicone in the production environment caused the failures
   - now: had failed; they had unresponsive sensors
@@ -1239,14 +1113,6 @@ Why: Quote matches. No detector is reported failed: some were bypassed and the r
 - `event_summary`
   - was: BP Atlantis 2018: high pressure gas release from sales gas meter; gas detection system did not alarm; detectors' distance from the gas skid did not sense the gas; no ESD activated
   - now: BP Atlantis 2018: gas release from a sales gas meter after seals were not installed; no alarm and no shutdown: the line-of-sight detectors had been bypassed and the point detectors were too far from the gas skid to sense it
-
-## ELM-002
-
-Why: Read as a third-party copy of the NTSB report. No arcing found. Probable cause names the trim system and its single-point design, so CAUSE becomes FAILURE FOUND.
-
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 
 ## ELM-003
 
@@ -1297,14 +1163,6 @@ Why: Quote matches. Bulletin number added.
   - was: MC-10160679
   - now: PIT5669A (MC-10160679)
 
-## ELM-027
-
-Why: Quotes match. Probable cause names a delayed upgrade and untested oil, so CAUSE becomes FAILURE FOUND.
-
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
-
 ## ELM-030
 
 Why: Read in the agency file. Quote matches. The event was 25 November 2000. Fluid was found around the coils; the report could not say whether it contributed.
@@ -1320,14 +1178,6 @@ Why: Quote and date match. The report puts the cause on the installation specifi
 - `failure_mode`
   - was: Debris in poppet cylinder -> valve failed to close
   - now: Valve installed so debris could fall in -> debris in poppet cylinder -> valve failed to close
-
-## IC-001
-
-Why: Quote sense and date match. The report says the chip most likely froze the outputs. Probable cause names the control unit, not the chip, so CAUSE becomes FAILURE FOUND.
-
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 
 ## IC-007
 
@@ -1385,22 +1235,6 @@ Why: The paper was not opened. Two space reference sites confirm the cause. It f
   - was: 1992
   - now: 1991
 
-## STO-006
-
-Why: Quote and date match. The report blames poorly worded instructions for what the operators did next, so CAUSE becomes FAILURE FOUND.
-
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
-
-## STO-008
-
-Why: Quote matches. The report only suspects the heat (about 85 F), so CAUSE becomes FAILURE FOUND. Same plant docket and trouble as STO-010.
-
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
-
 ## STO-009
 
 Why: Quote matches; the scan is poor, and the plant and report number are not legible. The board failed, not the disk; failure mode corrected.
@@ -1419,22 +1253,16 @@ Why: Matches the NRC index entry, which is all the link holds; it does not name 
 
 ## STO-012
 
-Why: Matches the NRC index entry, which is all the link holds; it does not name the plant. The cause was not found and no storage part is named, so CAUSE becomes FAILURE FOUND. Reloading it cleared the fault.
+Why: Matches the NRC index entry, which is all the link holds; it does not name the plant. The cause was not found and no storage part is named. Reloading it cleared the fault.
 
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 - `subtype`
   - was: IBM System/7 contact data logger
   - now: IBM System/7 contact data logger (no storage part named)
 
 ## STO-013
 
-Why: Matches the NRC index entry, which is all the link holds; it does not name the plant. The cause was not found and no storage part is named, so CAUSE becomes FAILURE FOUND. Reloading it cleared the fault.
+Why: Matches the NRC index entry, which is all the link holds; it does not name the plant. The cause was not found and no storage part is named. Reloading it cleared the fault.
 
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 - `subtype`
   - was: IBM System/7 contact data logger
   - now: IBM System/7 contact data logger (no storage part named)
@@ -1512,11 +1340,8 @@ Why: Quote matches. A review with laboratory tests, so FAILURE FOUND becomes STU
 
 ## SW-005
 
-Why: Read in a third-party copy. Probable cause is the crew landing on the wrong runway; the reset was a distraction, so CAUSE becomes FAILURE FOUND. Summary completed.
+Why: Read in a third-party copy. Probable cause is the crew landing on the wrong runway; the reset was a distraction. Summary completed.
 
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 - `event_summary`
   - was: Dual FMC reset during flight; the issue was with the system's software, known before the incident; a fix had been released about one month earlier; a procedural workaround existed
   - now: Boeing 737-9 at Pittsburgh: both flight management computers reset during the approach; the crew landed on the wrong parallel runway; the software issue was already known and a fix was about one month old; nobody hurt, no damage
@@ -1554,11 +1379,8 @@ Why: Read in the agency file. Quote matches. Same recall as TRN-010. The row lef
 
 ## SW-017
 
-Why: Quote matches. SW-018 is another revision of the same report: count once. The error sat in the simulator. The report puts the root cause on engineering rigor, so CAUSE becomes FAILURE FOUND.
+Why: Quote matches. SW-018 is another revision of the same report: count once. The error sat in the simulator. The report puts the root cause on engineering rigor.
 
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 - `subtype`
   - was: Integrated control system (ICS) controller software
   - now: Plant simulator, model of the feedwater controller
@@ -1568,11 +1390,8 @@ Why: Quote matches. SW-018 is another revision of the same report: count once. T
 
 ## SW-018
 
-Why: Quote matches. SW-017 is another revision of the same report: count once. The error sat in the simulator. The report puts the root cause on engineering rigor, so CAUSE becomes FAILURE FOUND.
+Why: Quote matches. SW-017 is another revision of the same report: count once. The error sat in the simulator. The report puts the root cause on engineering rigor.
 
-- `evidence`
-  - was: CAUSE
-  - now: FAILURE FOUND
 - `subtype`
   - was: Integrated control system (ICS) controller software
   - now: Plant simulator, model of the feedwater controller
@@ -1807,23 +1626,20 @@ Why: Read in the agency file. Quote matches. The maker says it has not determine
 
 Why: Quote matches. The lag is in the source: the nozzles followed the tail by about 0.1 second. Report number was empty.
 
-- `evidence`
-  - was: TO CHECK
-  - now: CAUSE
 - `report_id`
   - was: (empty)
   - now: VOID
 - `event_summary`
   - was: YF-22: pitch oscillation between pilot and flight control on a low pass
   - now: YF-22, Edwards Air Force Base, 25 April 1992: pitch oscillation between pilot and flight control at about 40 feet during a second go-around
+- `source`
+  - was: National Academies, Aviation Safety and Pilot Control, ch. 4
+  - now: National Academies, Aviation Safety and Pilot Control, ch. 2
 
 ## FBL-002
 
 Why: Limits and delay match. The page gives no year, so 1993 becomes n.d.; it names the Stockholm Water Festival. A quote was added.
 
-- `evidence`
-  - was: TO CHECK
-  - now: CAUSE
 - `report_id`
   - was: (empty)
   - now: VOID
@@ -1833,41 +1649,22 @@ Why: Limits and delay match. The page gives no year, so 1993 becomes n.d.; it na
 - `report_phrase`
   - was: VOID
   - now: The roll input was sufficient to drive the actuation to the deflection limit and shortly after the rate limit was reached.
+- `source`
+  - was: National Academies, Aviation Safety and Pilot Control, ch. 4
+  - now: National Academies, Aviation Safety and Pilot Control, ch. 2
 
 ## FBL-003
 
 Why: Quote and crowd figures match. Report number was empty.
 
-- `evidence`
-  - was: TO CHECK
-  - now: CAUSE
 - `report_id`
   - was: (empty)
   - now: VOID
-
-## FBL-004
-
-Why: Quote and numbers match. The report describes no failed equipment and leaves about 100 MW of other trips open.
-
-- `evidence`
-  - was: TO CHECK
-  - now: CAUSE
-
-## FBL-005
-
-Why: Quote and threshold match. The record linked is one of the products, 85 units; its text covers both pumps. A recall, no event described.
-
-- `evidence`
-  - was: TO CHECK
-  - now: CAUSE
 
 ## FBL-006
 
 Why: Numbers and date match. A press article. The quote was VOID and is now filled. Why one implant stopped in 2013 is not given.
 
-- `evidence`
-  - was: TO CHECK
-  - now: FAILURE FOUND
 - `report_id`
   - was: (empty)
   - now: VOID

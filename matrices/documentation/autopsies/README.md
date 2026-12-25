@@ -11,7 +11,6 @@ Fill a field only from the report. Not in the report means VOID. Never fill one 
 | part_state | one of the states below |
 | failed_first | the part or condition where the report's chain starts |
 | damaged_by | what reached this part, if it was not first |
-| chain | first -> next -> event. A step the report does not state is marked DERIVED |
 | dead_since | when it failed, if that was before the event |
 | what_hid_it | why nobody saw it before the event |
 | found_by | test, teardown, telemetry or maker's statement |
@@ -36,7 +35,8 @@ Fill a field only from the report. Not in the report means VOID. Never fill one 
 - Added: HEALTHY, WRONG PLACE; NOT THERE; NO FAILURE; UNDETERMINED; VOID.
 - `body` now needs the plant or site, not only the number.
 
-Every row's fields are in `matrices/documented_failures_autopsy.csv`. Most of the longer fields there are still VOID: they were filled only where the report was read for them.
+Every row's fields are in `matrices/documented_failures_autopsy.csv`. What led to what is in
+`matrices/documented_failures_arrows.csv`; the old `chain` field went there, one arrow for each step. Most of the longer fields there are still VOID: they were filled only where the report was read for them.
 
 ## First four
 

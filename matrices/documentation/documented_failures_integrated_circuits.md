@@ -16,9 +16,9 @@ Same columns and evidence labels.
 
 ## Counts (computed from the 17 CSV rows by tools/check_documented_failures.py)
 
-By evidence: CAUSE 5 · FAILED HERE 5 · STUDY 5 · FAILURE FOUND 2.
+By evidence: FAILED HERE 8 · STUDY 5 · CAUSE 4.
 
-By conditions: named 10 · VOID 6 · NOT READ 1.
+By conditions: named 8 · VOID 5 · NOT READ 3 · NOT TIED 1.
 
 By source: NRC LER 7 · NASA / IEEE (NSREC) 2 · NASA NTRS 2 · NHTSA 2 · NASA LLIS 1 · NASA NEPP 1 · NTSB 1 · NTSB docket 1.
 

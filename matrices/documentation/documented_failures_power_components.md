@@ -17,9 +17,9 @@ evidence labels as the capacitor file.
 
 ## Counts (computed from the 57 CSV rows by tools/check_documented_failures.py)
 
-By evidence: FAILED HERE 22 · CAUSE 15 · HAZARD 9 · FAILURE FOUND 7 · CONTEXT 3 · CLEARED 1.
+By evidence: FAILED HERE 31 · CAUSE 10 · HAZARD 9 · CONTEXT 3 · FAILURE FOUND 3 · CLEARED 1.
 
-By conditions: VOID 23 · named 23 · NOT READ 6 · NOT TIED 5.
+By conditions: VOID 24 · named 16 · NOT TIED 10 · NOT READ 7.
 
 By source: NRC LER 18 · NTSB 12 · OSHA 10 · NHTSA 5 · BSEE 4 · NRC PNO 3 · NRC Event Notification 2 · CSB 1 · NHTSA TSB 1 · NRC Special Report 1.
 

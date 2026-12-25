@@ -2,13 +2,18 @@
 """Check and count the documented-failure tables. Standard library only.
 
 Run from anywhere:  python3 tools/check_documented_failures.py
-Exit 0 if every check holds, 1 if any fails. It checks the tables against
-each other. It cannot tell whether a row is true: that is in the reports.
+Exit 0 if every check holds, 1 if any fails. The arrows are the record: the
+label and the conditions of a row are worked out from them, and a stored one
+that disagrees is a problem. Everything else is checked against each other.
+OK does not mean a row is true: that is in the reports.
 """
 import csv
 import sys
 from collections import Counter
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import failure_arrows as fa  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent / "matrices"
 FAMILIES = ("capacitors", "power_components", "resistors", "diodes", "transistors",
@@ -18,8 +23,8 @@ EXTRA = {"software": ["damage_reached"], "security_DRAFT": ["damage_reached"],
          "robotics": ["robot_state"],
          "loops_DRAFT": ["sense", "compare", "act", "delay", "also_in_loop", "any_part_failed"]}
 TAIL = ["evidence_as_received", "conditions", "conditions_source"]
-KINDS = {"load", "heat", "water", "age", "install", "input", "make", "upkeep", "dirt",
-         "radiation", "guard"}
+KINDS = set(fa.KINDS)
+ANY_PART_FAILED = {"YES", "YES (software)", "NO", "VOID"}
 COLUMNS = ["case_id", "subtype", "failure_mode", "event_summary", "source", "report_id",
            "year", "country", "evidence", "report_phrase", "url"]
 INDEX_LABELS = ("CAUSE", "FAILED HERE", "FAILURE FOUND", "ALLEGED", "CONTEXT", "HAZARD", "STUDY",
@@ -47,28 +52,28 @@ def tally(values):
 
 
 def named(conditions):
-    """Which of four a conditions cell is: named, NOT TIED, VOID or NOT READ."""
+    """Which kind a conditions cell is. A state with VOID behind it is not a condition."""
     if conditions in ("VOID", "NOT READ"):
         return conditions
-    return "NOT TIED" if conditions.startswith("NOT TIED: ") else "named"
+    for mark in ("NOT TIED", "NOT READ"):
+        if conditions.startswith(mark + ": "):
+            return mark
+    return "VOID behind a state" if conditions.startswith("VOID behind ") else "named"
 
 
-def condition_problems(row, status):
-    """The conditions rule: no CAUSE on a part unless the report says what led to it."""
-    text, evidence = (row.get("conditions") or "").strip(), row["evidence"]
-    if not text:
-        return ["empty conditions"]
-    kind, found = named(text), []
-    if evidence == "CAUSE" and kind != "named":
-        found.append(f"CAUSE with conditions {kind}")
-    if evidence == "FAILED HERE" and kind == "named":
-        found.append("FAILED HERE although a condition is named")
-    if kind == "NOT READ" and status != "NOT REACHED":
-        found.append("NOT READ, but the report was reached")
-    if kind == "VOID" and status == "NOT REACHED":
-        found.append("VOID, but nobody read the report: NOT READ")
-    if kind in ("named", "NOT TIED") and text.removeprefix("NOT TIED: ").split(":")[0] not in KINDS:
-        found.append("conditions do not start with a known kind")
+def arrow_problems(row, arrows, loops_table=False):
+    """The drawing itself, then the stored label and conditions against the drawing."""
+    if not arrows:
+        return ["no arrows"]
+    unread = row["conditions_source"] in fa.UNREAD
+    found = fa.problems(arrows, unread, loops_table)
+    if fa.part(arrows) is None:
+        return found
+    worked, cell = fa.label(arrows, unread), fa.conditions(arrows, unread)
+    if row["evidence"] not in fa.SET_BY_HAND and row["evidence"] != worked:
+        found.append(f"label says {row['evidence']}, the arrows say {worked}")
+    if row["conditions"] != cell:
+        found.append(f"conditions say {row['conditions']!r}, the arrows say {cell!r}")
     return found
 
 
@@ -78,6 +83,7 @@ def main():
     checks = {r["case_id"]: r for r in read(ROOT / "documented_failures_checks.csv")}
     autopsy = {r["case_id"]: r for r in read(ROOT / "documented_failures_autopsy.csv")}
     moved = read(ROOT / "documented_failures_moved_out.csv")
+    arrows = fa.read(ROOT / "documented_failures_arrows.csv")
     rows = [r for f in FAMILIES for r in tables[f]]
     ids = [r["case_id"] for r in rows]
     extra = {r["case_id"]: EXTRA.get(f, []) for f in FAMILIES for r in tables[f]}
@@ -92,10 +98,15 @@ def main():
         problems += [f"{case}: empty {c}" for c in r if not (r[c] or "").strip()]
         if r["evidence"] not in EVIDENCE:
             problems.append(f"{case}: unknown evidence label {r['evidence']!r}")
+        if "any_part_failed" in r and r["any_part_failed"] not in ANY_PART_FAILED:
+            problems.append(f"{case}: unknown any_part_failed {r['any_part_failed']!r}")
         if case not in checks or case not in autopsy:
             problems.append(f"{case}: no check row or no autopsy row")
             continue
-        problems += [f"{case}: {p}" for p in condition_problems(r, checks[case]["status"])]
+        problems += [f"{case}: {p}" for p in arrow_problems(r, arrows.get(case), "also_in_loop" in r)]
+        if (r["conditions_source"] == "nothing read" or "not opened" in r["conditions_source"]) != \
+                (checks[case]["status"] == "NOT REACHED"):
+            problems.append(f"{case}: conditions_source and check status disagree on whether it was read")
         if checks[case]["status"] not in STATUS:
             problems.append(f"{case}: unknown status {checks[case]['status']!r}")
         if autopsy[case]["part_state"] not in PART_STATE:
@@ -105,6 +116,7 @@ def main():
             problems.append(f"{case}: report not reached but part_state is filled")
     problems += [f"{c}: check or autopsy row without a table row"
                  for c in (set(checks) | set(autopsy)) - set(ids)]
+    problems += [f"{c}: arrows without a table row" for c in set(arrows) - set(ids)]
 
     by_id = {r["case_id"]: r for r in rows}
     pairs = set()
@@ -131,7 +143,14 @@ def main():
             if f"By {name}: {tally(values)}." not in note:
                 problems.append(f"{f} note: the {name} totals differ from the table")
 
+    every = [a for case in arrows.values() for a in case]
+    closed = sorted(c for c in arrows if fa.part(arrows[c]) and fa.loop(arrows[c]))
+    note = (ROOT / "documentation" / "documented_failures_loops_DRAFT.md").read_text(encoding="utf-8")
+    if f"Rings the arrows close: {', '.join(closed)}." not in note:
+        problems.append(f"loops note: the arrows close {', '.join(closed)}")
     index = (ROOT / "documentation" / "documented_failures_INDEX.md").read_text(encoding="utf-8")
+    if f"Arrows by tie: {tally(a['tie'] for a in every)}." not in index:
+        problems.append("index: the arrow totals differ from the table")
     for f in FAMILIES + ("**total**",):
         part = rows if f == "**total**" else tables[f]
         counts = Counter(r["evidence"] for r in part)
@@ -144,6 +163,8 @@ def main():
           f"{len(moved)} moved out")
     for f in FAMILIES:
         print(f"  {f}: {len(tables[f])}")
+    print("arrows:    ", tally(a["tie"] for a in every), "| ties:", tally(a["checked"] for a in every))
+    print("rings:     ", ", ".join(closed))
     print("evidence:  ", tally(r["evidence"] for r in rows))
     print("conditions:", tally(named(r["conditions"]) for r in rows))
     cause = [r for r in rows if r["evidence_as_received"] == "CAUSE"]
@@ -154,7 +175,8 @@ def main():
     print("part_state:", tally(r["part_state"] for r in autopsy.values()))
     for p in problems:
         print("PROBLEM", p)
-    print("OK" if not problems else f"{len(problems)} problem(s)")
+    print("OK: the files agree with each other. No row was compared with its report here."
+          if not problems else f"{len(problems)} problem(s)")
     return 1 if problems else 0
 
 

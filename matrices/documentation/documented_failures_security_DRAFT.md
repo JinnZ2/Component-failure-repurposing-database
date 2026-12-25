@@ -12,9 +12,9 @@ Scope: what failed, how it was seen, what it reached. No attack steps and no exp
 
 ## Counts (computed from the 7 CSV rows by tools/check_documented_failures.py)
 
-By evidence: CAUSE 4 · CONTEXT 1 · DEFECT ONLY 1 · FAILURE FOUND 1.
+By evidence: CAUSE 3 · FAILURE FOUND 2 · CONTEXT 1 · DEFECT ONLY 1.
 
-By conditions: named 5 · VOID 2.
+By conditions: named 5 · NOT TIED 2.
 
 By source: MITRE ATT&CK 2 · BSI, via PBS NOVA 1 · DHS NCCIC 1 · Institute for Science and International Security 1 · NHTSA Part 573 1 · Viasat 1.
 

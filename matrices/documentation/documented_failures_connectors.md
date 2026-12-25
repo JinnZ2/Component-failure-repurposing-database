@@ -15,9 +15,9 @@ edge connectors, pin headers). Same columns and evidence labels.
 
 ## Counts (computed from the 31 CSV rows by tools/check_documented_failures.py)
 
-By evidence: CAUSE 17 · FAILURE FOUND 6 · STUDY 4 · FAILED HERE 2 · CONTEXT 1 · DEFECT ONLY 1.
+By evidence: CAUSE 17 · FAILED HERE 6 · STUDY 4 · FAILURE FOUND 2 · CONTEXT 1 · DEFECT ONLY 1.
 
-By conditions: named 27 · NOT READ 2 · VOID 2.
+By conditions: named 21 · NOT TIED 4 · NOT READ 3 · VOID 2 · VOID behind a state 1.
 
 By source: NHTSA 7 · NASA LLIS 6 · NTSB 6 · BSEE 3 · NRC LER 3 · NASA NTRS 2 · IEEE / NRC (paper) 1 · NRC / SANDIA 1 · NRC Bulletin 1 · NRC LER (Catawba 2) 1.
 

@@ -15,15 +15,15 @@ optical, pressure, temperature). Same columns and evidence labels.
 
 ## Counts (computed from the 37 CSV rows by tools/check_documented_failures.py)
 
-By evidence: CAUSE 10 · FAILURE FOUND 10 · FAILED HERE 8 · STUDY 5 · CONTEXT 3 · DEFECT ONLY 1.
+By evidence: FAILED HERE 13 · CAUSE 12 · STUDY 5 · CONTEXT 3 · FAILURE FOUND 3 · DEFECT ONLY 1.
 
-By conditions: named 24 · VOID 13.
+By conditions: named 19 · VOID 13 · NOT TIED 3 · VOID behind a state 2.
 
 By source: NRC LER 11 · NTSB 8 · NHTSA 6 · NASA NTRS 3 · BSEE 2 · CSB 2 · NASA LLIS 2 · NASA NTRS (Apollo experience report) 1 · NHTSA ODI 1 · NTSB response 1.
 
 By group: pressure / level / air data sensor 16 · position / accelerometer sensor 6 · temperature sensor 6 · chemical / gas sensor 4 · optical / smoke detector 4 · magnetic / position switch 1.
 
-By check: CORRECTED 18 · CONFIRMED 15 · PARTLY 2 · COPY ONLY 1 · NOT REACHED 1.
+By check: CORRECTED 18 · CONFIRMED 16 · PARTLY 2 · COPY ONLY 1.
 
 ## Failure modes seen (DERIVED)
 
@@ -97,5 +97,5 @@ Each row's result is in `matrices/documented_failures_checks.csv`, the autopsy f
 `matrices/documented_failures_autopsy.csv`, and every changed cell is in
 `documented_failures_changes.md`.
 
-- Not reached: SEN-001.
+- Not reached: none.
 - Read only in part, or only as a copy or abstract: SEN-012, SEN-016, SEN-029.

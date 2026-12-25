@@ -10,73 +10,131 @@ robotics adds robot_state, loops adds sense, compare, act, delay, also_in_loop, 
 
 Evidence labels:
 
-- **CAUSE**: the report names the part itself as a cause and names what led to it.
-- **FAILURE FOUND**: the failure is recorded, the part is not named as the cause.
+- **CAUSE**: something is shown to have pushed the part, and the part is shown to have pushed something else.
+- **FAILURE FOUND**: the part's failure is recorded, and nothing is shown to follow from it.
 - **CONTEXT**: examined, not attributed.
 - **HAZARD**: stored energy or exposure.
 - **ALLEGED**: a press report or a register entry; no finding.
-- **FAILED HERE** (the owner's rule, 2026-12-24) — the report puts the failure at this part and does not say what led to it, or nobody has read the report yet.
+- **FAILED HERE** (the owner's rule, 2026-12-24) — the arrows leave the part and nothing is shown to have pushed it, or nobody has read the report yet. In a robotics row the part is the motion that hurt someone; the label does not say the robot was faulty.
 - **CLEARED** — the report was read and the part or robot named in the row did not fail.
 - **DEFECT ONLY** (added by Claude, PROPOSED) — a part was faulty, or could be, or misbehaved, and the report records no failure of it.
 - **STUDY** (added by Claude, PROPOSED) — a survey, a set of laboratory tests or a general lesson, not one event.
 
-Rule used for CAUSE in every table: the report's probable cause or a finding names the part itself as a cause, and the report names what led to it. If the report names only the unit around the part, calls the part a factor, or only suspects it, the label is FAILURE FOUND. If it names the part and no condition, the label is FAILED HERE.
+CAUSE, FAILED HERE and FAILURE FOUND are worked out from the arrows in `matrices/documented_failures_arrows.csv`. The other labels say what kind of record it is and are set by hand.
+
+## The arrows are the record
+
+What pushed what is kept as arrows, one a line, in `matrices/documented_failures_arrows.csv`:
+case_id, from, to, tie, checked, basis. The labels and the `conditions` cells are a reading aid worked
+out from them. If a stored label and the arrows disagree, the checker fails.
+
+```
+VOID ==> internal arcing ==> PART: dielectric breaks down ==> casing ruptures ==> explosion ==> blackout
+                                                                    ^
+guard: the current imbalance protection was not working ------------|
+```
+
+That is CAP-009. `python3 tools/failure_arrows.py CAP-009` prints any case with the basis of each arrow.
+
+A node that opens with `PART: ` is the thing the row is about. A node that opens with a kind is a condition:
+load, heat, water, age, install, input, make, upkeep, dirt, radiation, access (how an intruder got in), or
+guard (what should have stopped it). Every other node is a state or an event.
+
+| tie | means |
+|---|---|
+| SHOWN | the report itself says the one led to the other; its own "likely" or "may" is kept |
+| NOT TIED | both are in the report or the row, and nothing read ties them. "Possibly", "suspected", one party's belief and a factor of the accident stay here |
+| VOID | nothing is named behind this step |
+
+| checked | means |
+|---|---|
+| WORDS HELD | the words are in `basis`, or in the row's `report_phrase` |
+| READ EARLIER | the tie was read in the report on 2026-12-24 and the words were not kept. Weaker: look again before leaning on it |
+| LOOKED | the report, or the part of it that could be read, was looked at for this tie and does not give it |
+| NOT LOOKED | the row's own text; nobody looked for this step |
+| NOT READ | nobody opened the report |
+
+How a label comes out:
+
+- something other than a guard ==> the part ==> something else: **CAUSE**
+- nothing, or only a guard, ==> the part ==> something else: **FAILED HERE**
+- the part's failure is recorded and nothing is shown to follow from it: **FAILURE FOUND**
+- nobody opened the report: **FAILED HERE**, whatever is drawn
+
+Wear, tarnish or a crack is a state on the way, not a start. It is drawn, with VOID behind it where the report stops.
+The part is never drawn as its own cause.
+
+A guard does not fit as a push: it let something through. It is drawn as an arrow to what it let through, and it
+never makes a row CAUSE by itself. That is the one old column that does not turn into an arrow cleanly.
+
+These arrows were drawn by Claude from the reports. No other model family has looked at them yet.
 
 ## The conditions rule
 
-Blaming a part without the conditions that led to it is negligence in reasoning. So every row has three more columns:
+Blaming a part without the conditions that led to it is negligence in reasoning. Three more columns carry that:
 
-- `conditions`: what led to it, from the report only, each opened by its kind: load, heat, water, age, install, input, make, upkeep, dirt, radiation, or guard (what should have stopped it).
-- `conditions_source`: how much was read to find it.
+- `conditions`: the conditions the arrows show upstream of the part.
+- `conditions_source`: how much was read to find them.
 - `evidence_as_received`: the label before this rule and before the corrections.
 
-A cell can also say:
+A conditions cell can also say:
 
 - **VOID**: the report, or the part of it that could be read, names no condition.
+- **VOID behind ...**: a state led to the failure, and nothing is named behind that state.
 - **NOT READ**: nobody could open the report. That is not the same as a report that names none.
 - **NOT TIED**: the report states a circumstance and does not tie it to the failure.
 
-With VOID, NOT READ or NOT TIED a row cannot say CAUSE. Wear, tarnish or a crack inside the part is how it failed, not what led to it, so it does not count as a condition. No condition is guessed from the part type. The chain stops where the report stops.
+No condition is guessed from the part type. VOID on a row read by excerpt is weaker than VOID on a whole report.
 
-VOID on a row read by excerpt is weaker than VOID on a whole report. `conditions_source` says which it is.
+## Mistakes to look for
+
+`matrices/documented_failures_error_patterns.csv` lists the ways these rows were drawn wrong, and says which ones the
+checker can see. OK from the checker means the files agree with each other. It does not mean the rest were looked for.
+See [the drawings](documented_failures_error_patterns.md).
 
 What became of the rows that came in as CAUSE:
 
 | now | rows |
 |---|---|
-| CAUSE | 137 |
-| FAILED HERE VOID | 77 |
-| FAILURE FOUND | 34 |
-| FAILED HERE NOT READ | 9 |
-| FAILED HERE NOT TIED | 6 |
+| CAUSE | 117 |
+| FAILED HERE VOID | 76 |
+| FAILED HERE NOT READ | 28 |
+| FAILED HERE NOT TIED | 22 |
+| FAILURE FOUND | 11 |
+| FAILED HERE, only a guard is named | 9 |
 | CONTEXT | 3 |
 | DEFECT ONLY | 3 |
 | CLEARED | 1 |
 | STUDY | 1 |
 | **came in as CAUSE** | 271 |
 
-6 more rows say CAUSE that came in under another label.
+16 more rows say CAUSE that came in under another label. No CAUSE row rests on a guard alone, or on a report nobody opened.
 
-11 CAUSE rows name only what should have stopped it (guard), not what started it. 8 CAUSE rows rest on the phrase already quoted in the table, because the report itself did not open. Both are weaker footing.
+Arrows by tie: SHOWN 772 · NOT TIED 223 · VOID 180.
+
+Arrows by how the tie was checked: WORDS HELD 562 · LOOKED 253 · READ EARLIER 210 · NOT READ 137 · NOT LOOKED 13.
+
+What another model family read, all at commit 485b15b, before the arrows: not in the sample 383 · GPT: excerpt 12 · GPT: excerpt; Gemini: excerpt 11 · NOT REVIEWED 8 · GPT: report 6 · GPT: report; Gemini: excerpt 1.
+The column `second_reader` in the checks file says it row by row. NOT REVIEWED marks a row that was in the review sample and that no other family opened.
 
 | family | rows | CAUSE | FAILED HERE | FAILURE FOUND | ALLEGED | CONTEXT | HAZARD | STUDY | DEFECT ONLY | CLEARED | report not reached |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| capacitors | 48 | 15 | 9 | 11 | 0 | 2 | 8 | 0 | 2 | 1 | 7 |
-| connectors | 31 | 17 | 2 | 6 | 0 | 1 | 0 | 4 | 1 | 0 | 2 |
-| diodes | 28 | 9 | 12 | 3 | 0 | 2 | 0 | 1 | 1 | 0 | 4 |
-| electromechanical | 31 | 16 | 12 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
-| inductors | 16 | 7 | 3 | 4 | 0 | 1 | 0 | 1 | 0 | 0 | 2 |
-| integrated_circuits | 17 | 5 | 5 | 2 | 0 | 0 | 0 | 5 | 0 | 0 | 2 |
+| capacitors | 48 | 9 | 20 | 6 | 0 | 2 | 8 | 0 | 2 | 1 | 7 |
+| connectors | 31 | 17 | 6 | 2 | 0 | 1 | 0 | 4 | 1 | 0 | 2 |
+| diodes | 28 | 6 | 17 | 1 | 0 | 2 | 0 | 1 | 1 | 0 | 4 |
+| electromechanical | 31 | 14 | 15 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
+| inductors | 16 | 9 | 4 | 1 | 0 | 1 | 0 | 1 | 0 | 0 | 2 |
+| integrated_circuits | 17 | 4 | 8 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 2 |
 | loops_DRAFT | 6 | 5 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| power_components | 57 | 15 | 22 | 7 | 0 | 3 | 9 | 0 | 0 | 1 | 6 |
-| resistors | 29 | 10 | 9 | 6 | 0 | 2 | 1 | 0 | 1 | 0 | 1 |
-| robotics | 38 | 0 | 0 | 22 | 11 | 1 | 0 | 1 | 0 | 3 | 12 |
-| security_DRAFT | 7 | 4 | 0 | 1 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
-| sensors | 37 | 10 | 8 | 10 | 0 | 3 | 0 | 5 | 1 | 0 | 1 |
-| software | 28 | 15 | 4 | 3 | 0 | 2 | 0 | 4 | 0 | 0 | 3 |
-| storage | 25 | 4 | 5 | 7 | 0 | 5 | 0 | 4 | 0 | 0 | 4 |
-| transistors | 23 | 11 | 3 | 4 | 0 | 1 | 0 | 3 | 1 | 0 | 3 |
-| **total** | 421 | 143 | 94 | 90 | 11 | 24 | 18 | 28 | 8 | 5 | 51 |
+| power_components | 57 | 10 | 31 | 3 | 0 | 3 | 9 | 0 | 0 | 1 | 6 |
+| resistors | 29 | 11 | 10 | 4 | 0 | 2 | 1 | 0 | 1 | 0 | 1 |
+| robotics | 38 | 2 | 19 | 1 | 11 | 1 | 0 | 1 | 0 | 3 | 12 |
+| security_DRAFT | 7 | 3 | 0 | 2 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
+| sensors | 37 | 12 | 13 | 3 | 0 | 3 | 0 | 5 | 1 | 0 | 0 |
+| software | 28 | 15 | 6 | 1 | 0 | 2 | 0 | 4 | 0 | 0 | 3 |
+| storage | 25 | 5 | 10 | 1 | 0 | 5 | 0 | 4 | 0 | 0 | 4 |
+| transistors | 23 | 11 | 7 | 0 | 0 | 1 | 0 | 3 | 1 | 0 | 3 |
+| **total** | 421 | 133 | 166 | 28 | 11 | 24 | 18 | 28 | 8 | 5 | 50 |
 
 414 rows were received in thirteen families. 8 left the table they came in; the originals are kept whole in
 `matrices/documented_failures_moved_out.csv`. Six of them now sit in the software table, two in no table.

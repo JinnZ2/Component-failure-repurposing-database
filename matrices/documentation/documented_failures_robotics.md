@@ -24,9 +24,9 @@ delivery, humanoid, security, surgical, social, autonomous vehicle).
 
 ## Counts (computed from the 38 CSV rows by tools/check_documented_failures.py)
 
-By evidence: FAILURE FOUND 22 · ALLEGED 11 · CLEARED 3 · CONTEXT 1 · STUDY 1.
+By evidence: FAILED HERE 19 · ALLEGED 11 · CLEARED 3 · CAUSE 2 · CONTEXT 1 · FAILURE FOUND 1 · STUDY 1.
 
-By conditions: named 22 · NOT READ 11 · VOID 5.
+By conditions: named 13 · NOT READ 12 · VOID 8 · NOT TIED 4 · VOID behind a state 1.
 
 By source: OSHA accident search 19 · AI Incident Database 10 · Robo Incidents 5 · Failure-First catalogue 2 · NHTSA SGO 2021-01 2.
 
@@ -36,10 +36,10 @@ By check: CONFIRMED 13 · CORRECTED 12 · NOT REACHED 12 · PARTLY 1.
 
 ## Evidence labels used here
 
-- FAILURE FOUND — the incident is recorded by a regulator or a curated register
+- FAILED HERE — the page names the motion that hurt someone and nothing that set it going, or nobody opened the page
 - ALLEGED — the record is an allegation/report (AIID entries; Failure-First
   catalogue entries), not an established finding
-- No CAUSE rows: no investigation found for these incidents in the sources pulled.
+- CAUSE stands on two rows (ROB-001, ROB-004): the page says what set the motion going. It does not say the robot was faulty.
 - CLEARED (added by Claude) — by the source, the robot was struck or the other vehicle was at fault
 
 ## Failure modes seen (DERIVED)

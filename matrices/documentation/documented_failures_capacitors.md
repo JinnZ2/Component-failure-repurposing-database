@@ -37,22 +37,22 @@ fetched document. Not every report was read end to end (see Gaps).
 
 ## Evidence labels
 
-- **CAUSE** — the report's probable cause or finding names the capacitor and what led to it.
-- **FAILURE FOUND** — the report records a capacitor failure, but does not make it the probable cause.
+- **CAUSE** — the report's probable cause or finding is on the capacitor: something is shown to have pushed it, and it something else.
+- **FAILURE FOUND** — the report records a capacitor failure, and nothing is shown to follow from it.
 - **CONTEXT** — a capacitor was examined and reported, but the event is not attributed to it.
 - **HAZARD** — the capacitor was present as a stored-energy hazard (electrocution, arc flash); no component failure claimed.
-- **FAILED HERE** (the owner's rule, 2026-12-24) — the report puts the failure at this part and does not say what led to it, or nobody has read the report yet.
+- **FAILED HERE** (the owner's rule, 2026-12-24) — the arrows leave the part and nothing is shown to have pushed it, or nobody has read the report yet. In a robotics row the part is the motion that hurt someone; the label does not say the robot was faulty.
 - **CLEARED** — the report was read and the part or robot named in the row did not fail.
 - **DEFECT ONLY** (added by Claude, PROPOSED) — a part was faulty, or could be, or misbehaved, and the report records no failure of it.
 - **STUDY** (added by Claude, PROPOSED) — a survey, a set of laboratory tests or a general lesson, not one event.
 
-Rule used for CAUSE in every table: the report's probable cause or a finding names the part itself as a cause, and the report names what led to it. If the report names only the unit around the part, calls the part a factor, or only suspects it, the label is FAILURE FOUND. If it names the part and no condition, the label is FAILED HERE.
+CAUSE, FAILED HERE and FAILURE FOUND are worked out from the arrows in `matrices/documented_failures_arrows.csv`. The other labels say what kind of record it is and are set by hand.
 
 ## Counts (computed from the 48 CSV rows by tools/check_documented_failures.py)
 
-By evidence: CAUSE 15 · FAILURE FOUND 11 · FAILED HERE 9 · HAZARD 8 · CONTEXT 2 · DEFECT ONLY 2 · CLEARED 1.
+By evidence: FAILED HERE 20 · CAUSE 9 · HAZARD 8 · FAILURE FOUND 6 · CONTEXT 2 · DEFECT ONLY 2 · CLEARED 1.
 
-By conditions: named 30 · VOID 12 · NOT READ 5 · NOT TIED 1.
+By conditions: named 19 · VOID 12 · NOT TIED 10 · NOT READ 7.
 
 By source: OSHA 8 · NTSB 7 · NRC LER 6 · NASA NTRS 4 · NHTSA 4 · BSEE 3 · AAIB 2 · NRC Part 21 2 · RAIB 2 · AAIC Thailand 1 · AAIU Ireland 1 · ATSB 1 · CASA (Australia) 1 · CENIPA 1 · MAIB 1 · NRC RO 1 · NT WorkSafe 1 · TSB Canada 1 · TTSB 1.
 
