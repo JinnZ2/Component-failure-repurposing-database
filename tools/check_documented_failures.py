@@ -12,10 +12,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / "matrices"
 FAMILIES = ("capacitors", "power_components", "resistors", "diodes", "transistors",
-            "inductors", "connectors", "sensors", "electromechanical", "integrated_circuits")
+            "inductors", "connectors", "sensors", "electromechanical", "integrated_circuits", "storage")
 COLUMNS = ["case_id", "subtype", "failure_mode", "event_summary", "source", "report_id",
            "year", "country", "evidence", "report_phrase", "url"]
 EVIDENCE = {"CAUSE", "FAILURE FOUND", "CONTEXT", "HAZARD", "CLEARED", "DEFECT ONLY", "STUDY"}
+INDEX_LABELS = ("CAUSE", "FAILURE FOUND", "CONTEXT", "HAZARD", "STUDY", "DEFECT ONLY", "CLEARED")
 STATUS = {"CONFIRMED", "CORRECTED", "PARTLY", "COPY ONLY", "NOT REACHED"}
 PART_STATE = {"FAILED FIRST", "HURT BY SOMETHING ELSE", "HEALTHY, FED A BAD INPUT",
               "HEALTHY, WRONG PLACE", "WRONG PART", "NOT THE PART", "NOT THERE",
@@ -38,11 +39,10 @@ def main():
     checks = {r["case_id"]: r for r in read(ROOT / "documented_failures_checks.csv")}
     autopsy = {r["case_id"]: r for r in read(ROOT / "documented_failures_autopsy.csv")}
     moved = read(ROOT / "documented_failures_moved_out.csv")
-    added = read(ROOT / "documented_failures_additions.csv")
     rows = [r for f in FAMILIES for r in tables[f]]
     ids = [r["case_id"] for r in rows]
 
-    for case, count in Counter(ids + [r["case_id"] for r in moved + added]).items():
+    for case, count in Counter(ids + [r["case_id"] for r in moved]).items():
         if count > 1:
             problems.append(f"{case}: id used {count} times")
     for r in rows:
@@ -85,8 +85,17 @@ def main():
             if f"By {name}: {tally(values)}." not in note:
                 problems.append(f"{f} note: the {name} totals differ from the table")
 
+    index = (ROOT / "documentation" / "documented_failures_INDEX.md").read_text(encoding="utf-8")
+    for f in FAMILIES + ("**total**",):
+        part = rows if f == "**total**" else tables[f]
+        counts = Counter(r["evidence"] for r in part)
+        lost = sum(checks.get(r["case_id"], {}).get("status") == "NOT REACHED" for r in part)
+        line = " | ".join([f"| {f}", str(len(part))] + [str(counts[e]) for e in INDEX_LABELS] + [f"{lost} |"])
+        if line not in index:
+            problems.append(f"index: the line for {f} differs from the table")
+
     print(f"{len(rows)} rows, {len(rows) - len(pairs)} separate reports, "
-          f"{len(moved)} moved out, {len(added)} added")
+          f"{len(moved)} moved out")
     for f in FAMILIES:
         print(f"  {f}: {len(tables[f])}")
     print("evidence:  ", tally(r["evidence"] for r in rows))

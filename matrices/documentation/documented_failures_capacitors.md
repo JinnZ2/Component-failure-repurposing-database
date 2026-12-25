@@ -45,7 +45,7 @@ fetched document. Not every report was read end to end (see Gaps).
 - **DEFECT ONLY** (added by Claude, PROPOSED) — a part was faulty, or could be, or misbehaved, and the report records no failure of it.
 - **STUDY** (added by Claude, PROPOSED) — a survey, a set of laboratory tests or a general lesson, not one event.
 
-Rule used for CAUSE in every table: the report's probable cause or a finding names the part itself. If it names the unit around the part, the label is FAILURE FOUND.
+Rule used for CAUSE in every table: the report's probable cause or a finding names the part itself as a cause. If it names only the unit around the part, calls the part a factor, or only suspects it, the label is FAILURE FOUND.
 
 ## Counts (computed from the 48 CSV rows by tools/check_documented_failures.py)
 

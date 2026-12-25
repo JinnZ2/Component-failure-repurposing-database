@@ -1,9 +1,9 @@
 # Changes made to the documented-failure tables
 
 Every cell that differs from the files as received, and why. Checked and changed by Claude, 2026-12-24.
-208 cells in 120 rows. The received files are the first ten commits that added these paths.
+253 cells in 147 rows. The received files are the earlier commits marked "as received" on these paths.
 
-How the reports were read: most through a page reader that returns excerpts, not end to end. Twelve NASA lesson pages and two NTSB reports (WPR20FA051, MIA98IA100) were read whole.
+How the reports were read. For 110 rows the whole agency file (NTSB, NHTSA, BSEE) was downloaded and the quote was found in it: 104 by script, 6 by eye where the file is a scan or a footnote splits the line. "Read in the agency file" means the analysis and findings were read there, not every page. Fourteen NASA lesson pages and two NTSB reports (WPR20FA051, MIA98IA100) were read whole. The rest were read through a page reader that returns excerpts, not end to end.
 Many of the older reports are poor scans. A quote marked as matching was seen in the reader's excerpt.
 
 Rows moved to `matrices/documented_failures_moved_out.csv` are listed at the end.
@@ -326,6 +326,14 @@ Why: Quote and date match. What failed is not the transformer; subtype corrected
   - was: Network protector / transformer (2,000 kVA)
   - now: Network protector connected to a 2,000 kVA transformer (transformer not named as failed)
 
+## PWR-024
+
+Why: Read in the agency file. Same report as DIO-014. The link went to a third-party copy; changed to the NTSB file.
+
+- `url`
+  - was: https://www.circumflight.com/ntsb/pre2008/20001211X15478
+  - now: https://data.ntsb.gov/carol-repgen/api/Aviation/ReportMain/GenerateNewestReport/33123/pdf
+
 ## PWR-025
 
 Why: The diode worked when tested; its solder joint failed. Failure mode and summary corrected.
@@ -416,6 +424,39 @@ Why: The report findings list the voltage regulator as failed. FAILURE FOUND bec
 - `report_phrase`
   - was: discrepancies with the left alternator, both voltage regulators, and the right alternator out sensor
   - now: Both the left and right regulators tested bad and they would not regulate the voltage.
+
+## PWR-045
+
+Why: Read in the agency file. Quote matches. The regulator itself is not reported failed; subtype corrected.
+
+- `subtype`
+  - was: Voltage regulator (generator output)
+  - now: Output connection at the generator voltage regulator
+
+## PWR-046
+
+Why: Read in the agency file. Quote matches. Probable cause is the decision to land; the regulator is a factor, so CAUSE becomes FAILURE FOUND.
+
+- `evidence`
+  - was: CAUSE
+  - now: FAILURE FOUND
+
+## PWR-047
+
+Why: Read in the agency file. The report says the reason for the surge could not be determined. Subtype, failure mode, summary and quote corrected. CONTEXT is right.
+
+- `subtype`
+  - was: Voltage regulator (faulty)
+  - now: Voltage regulator (suspected, never tested)
+- `failure_mode`
+  - was: Power surge -> avionics damage
+  - now: Power surge, reason not determined -> avionics damage
+- `event_summary`
+  - was: Smoke in cockpit reported; postaccident testing consistent with a power surge due to a faulty voltage regulator
+  - now: Piper PA-24-250, Tyler: sparks and smoke behind the instrument panel after a jump start; damage to the avionics fitted a power surge; the wreck was disposed of before the generator and regulator could be tested; landing gear collapsed on landing
+- `report_phrase`
+  - was: consistent with a power surge due to a faulty voltage regulator
+  - now: consistent with a power surge due to a faulty voltage regulator, but since the generator and voltage regulator were not tested the definitive reason could not be determined
 
 ## PWR-049
 
@@ -663,6 +704,31 @@ Why: Read whole on the NASA lessons site. The photodiode is not what failed. A r
   - was: https://orochem.org/6009417.html
   - now: https://llis.nasa.gov/lesson/1840
 
+## TRN-002
+
+Why: Read in the agency file. Quote matches. Three faults in one system, and signs of hydroplaning. Probable cause is the inspection that missed them. Failure mode and summary corrected.
+
+- `failure_mode`
+  - was: Open transistor -> skid detect circuit inoperative -> runway overrun
+  - now: Open transistor -> skid detect circuit inoperative (one of three faults in the system)
+- `event_summary`
+  - was: Boeing 737-247, Atlanta: anti-skid control unit left inboard skid detect circuit inoperative due to an open Q24 transistor; braking lost; runway overrun
+  - now: Boeing 737-247, Atlanta: all braking lost on landing, runway overrun; the left inboard skid detect circuit had an open Q24 transistor, brake lines were crossed and wheel sensor wires were crossed; a system test two weeks before had missed all of it
+
+## TRN-003
+
+Why: Read in the agency file. Quote matches. The balloon hit power lines; the report blames no part. FAILURE FOUND becomes CONTEXT; summary corrected. The event was 5 October 1998.
+
+- `evidence`
+  - was: FAILURE FOUND
+  - now: CONTEXT
+- `year`
+  - was: 1999
+  - now: 1998
+- `event_summary`
+  - was: Temperature sensor unit in the upper part of the envelope had one transistor melted and fragmented; pyrometer wire melted and burned
+  - now: Cameron A-250 balloon, Albuquerque: it hit power transmission wires, with sparking; afterward the temperature sensor unit in the envelope had one transistor melted and fragmented, and about 10 feet of pyrometer wire was melted and burned
+
 ## TRN-004
 
 Why: The letter names no failed part, so FAILURE FOUND becomes DEFECT ONLY. Accident named.
@@ -681,6 +747,17 @@ Why: The letter says inadequately soldered; added. TRN-011 is the follow-up reca
 - `failure_mode`
   - was: Transistors damaged under high-load driving -> fail-safe
   - now: Inadequately soldered transistors overheated under high load -> fail-safe
+
+## TRN-010
+
+Why: Read in the agency file. It is a scan, read as pictures. The quote joined two sentences; replaced. The maker found damaged transistors, could not repeat the damage for over a year, and then traced it to its control software.
+
+- `report_phrase`
+  - was: damaged IGBT(s) ... the hybrid system could shut down
+  - now: excessive thermal stress could be exerted on IGBT's during high-load driving due to certain characteristics of the software used to control the boost converter, causing the IGBT to slightly deform and eventually become damaged
+- `event_summary`
+  - was: Toyota Prius: inverter IPM IGBT damage; hybrid system may shut down or enter fail-safe; inverter replaced or software updated
+  - now: Toyota Prius: control software overheated transistors in the inverter boost converter under high load; the car goes into fail-safe mode or, rarely, the hybrid system shuts down; repair is new software, and a new inverter if the transistor has already failed
 
 ## TRN-018
 
@@ -720,6 +797,14 @@ Why: Probable cause field reads: Internal component failure. Buss Insulator. CAU
   - was: Shell Perdido Spar: arc flash fire in the SCR house when a silicon controlled rectifier failed; cement unit panel lost power; well secured in 4 minutes
   - now: Shell Perdido Spar: arc flash fire in the SCR house; the report says an SCR failed and gives the probable cause as a buss insulator in SCR cabinet 1; cement unit panel lost power; well secured in 4 minutes
 
+## IND-002
+
+Why: Read in the agency file. Quote matches. Probable cause names the ignition system, not the coils, so CAUSE becomes FAILURE FOUND.
+
+- `evidence`
+  - was: CAUSE
+  - now: FAILURE FOUND
+
 ## IND-005
 
 Why: Quote and date match. Probable cause names the ignition system, an air leak and a stall, not the coil, so CAUSE becomes FAILURE FOUND.
@@ -727,6 +812,14 @@ Why: Quote and date match. Probable cause names the ignition system, an air leak
 - `evidence`
   - was: CAUSE
   - now: FAILURE FOUND
+
+## IND-006
+
+Why: Read in the agency file. The coil is not reported failed; its lead came off. Two words of the quote corrected.
+
+- `report_phrase`
+  - was: 1 electronic ignition lead was loose and detached from the ignition coil ... the ignition coil package mount bolt was loose
+  - now: the No. 1 electronic ignition lead was loose and detached from the ignition coil ... the ignition coil package mount bolt was loose
 
 ## IND-008
 
@@ -780,6 +873,47 @@ Why: The quote is in the owner notice, not in the linked statement; link changed
 - `url`
   - was: https://static.nhtsa.gov/odi/rcl/2015/RMISC-15V559-6032.pdf
   - now: https://static.nhtsa.gov/odi/rcl/2015/RCRN-15V559-5697.pdf
+
+## CON-001
+
+Why: Read in the agency file. Quote matches. A passenger reported flames; the flight attendant did not see any. A factor was improper installation. Summary corrected.
+
+- `event_summary`
+  - was: MD-88, Atlanta: cannon plug connector adjacent to the light assembly shorted; pins in the mating halves damaged; flames from overhead area; emergency landing
+  - now: MD-88, Atlanta: a passenger reported flames from the overhead area; the flight attendant used an extinguisher and did not report seeing flames; a cannon plug connector next to the light assembly had shorted; damaged pins in its mating halves looked like an earlier mating attempt; emergency landing
+
+## CON-002
+
+Why: Read in the agency file. Quote matches. Probable cause is the crew flying with a known fault and rejecting the takeoff late; the connector is a contributing factor, so CAUSE becomes FAILURE FOUND.
+
+- `evidence`
+  - was: CAUSE
+  - now: FAILURE FOUND
+- `event_summary`
+  - was: Cessna 560XL, Wheeling: aft fairing feedthru connector pin Y unseated (pushed back) about 0.100 in; arcing marks; horizontal stabilizer could not be repositioned; runway overrun
+  - now: Cessna 560XL, Wheeling: pin in the aft fairing feedthru connector unseated (pushed back), with arcing marks; horizontal stabilizer could not be repositioned; two warnings came on and the crew went ahead; the takeoff was rejected late and the aircraft ran off the runway
+
+## CON-005
+
+Why: Read in the agency file. Quote matches. Probable cause is maintenance not following the manual, so CAUSE becomes FAILURE FOUND. The event was 8 November 1998. The name Chandler is not in the report; removed.
+
+- `evidence`
+  - was: CAUSE
+  - now: FAILURE FOUND
+- `year`
+  - was: 1999
+  - now: 1998
+- `event_summary`
+  - was: Chandler CCU: motherboard power input connector pins (J4) blackened and melted; excessive current vaporised pins, hot gases escaped and ignited mylar insulation blanket
+  - now: MD-11, Atlanta: a cargo roller was removed and its plug left on the floor with the circuit breaker closed; loading cut its wires; the short drove excess current through the power input pins (J4) of the cargo control unit; the pins vaporised, and hot gas lit the insulation blanket behind it
+
+## CON-006
+
+Why: Read in the agency file. Quote matches. The missing shield is a contributing cause; added.
+
+- `event_summary`
+  - was: DC-9-32, Atlanta: lavatory rinse fluid leaked onto electrical connectors at the FS 237 disconnect panel; pin-to-pin shorts; fire; emergency evacuation
+  - now: DC-9-32, Atlanta: lavatory rinse fluid leaked onto electrical connectors at the FS 237 disconnect panel, whose drip shield was missing; pin-to-pin shorts; fire; emergency evacuation
 
 ## CON-007
 
@@ -1124,7 +1258,7 @@ Why: Matches. The report number is 98-006-00. It names ELM-009 as an earlier eve
 
 ## ELM-017
 
-Why: The maker report on the federal site was read in place of the copy; it gives the reason.
+Why: The maker report on the federal site was read in place of the copy; it gives the reason. The quote was from the copy; replaced with the maker's own words.
 
 - `url`
   - was: https://auto-recalls.justia.com/lucid/air/2023/23v110000/index.html
@@ -1132,6 +1266,9 @@ Why: The maker report on the federal site was read in place of the copy; it give
 - `failure_mode`
   - was: Contact switches may open unexpectedly -> loss of drive power
   - now: Spring force overcomes magnetic holding force -> contactor opens -> loss of drive power
+- `report_phrase`
+  - was: The electrically activated contact switches that transfer energy to the drive motors, may unexpectedly open, cutting off power to the electric motors.
+  - now: If a contactor opens unexpectedly while driving, the vehicle's electric motors will no longer be supplied power.
 
 ## ELM-018
 
@@ -1159,6 +1296,14 @@ Why: Quotes match. Probable cause names a delayed upgrade and untested oil, so C
 - `evidence`
   - was: CAUSE
   - now: FAILURE FOUND
+
+## ELM-030
+
+Why: Read in the agency file. Quote matches. The event was 25 November 2000. Fluid was found around the coils; the report could not say whether it contributed.
+
+- `year`
+  - was: 2001
+  - now: 2000
 
 ## ELM-031
 
@@ -1232,6 +1377,131 @@ Why: The paper was not opened. Two space reference sites confirm the cause. It f
   - was: 1992
   - now: 1991
 
+## STO-006
+
+Why: Quote and date match. The report blames poorly worded instructions for what the operators did next, so CAUSE becomes FAILURE FOUND.
+
+- `evidence`
+  - was: CAUSE
+  - now: FAILURE FOUND
+
+## STO-008
+
+Why: Quote matches. The report only suspects the heat (about 85 F), so CAUSE becomes FAILURE FOUND. Same plant docket and trouble as STO-010.
+
+- `evidence`
+  - was: CAUSE
+  - now: FAILURE FOUND
+
+## STO-009
+
+Why: Quote matches; the scan is poor, and the plant and report number are not legible. The board failed, not the disk; failure mode corrected.
+
+- `failure_mode`
+  - was: Printed circuit board failure -> disk stop signal -> computer failed
+  - now: Control circuit board failed -> disk told to stop -> computer failed; the disk is not reported failed
+
+## STO-011
+
+Why: Matches the NRC index entry, which is all the link holds; it does not name the plant. Relays failed; no storage part is named. Subtype corrected.
+
+- `subtype`
+  - was: Primary data logger (multiplexer)
+  - now: Relays in a data logger multiplexer (no storage part named)
+
+## STO-012
+
+Why: Matches the NRC index entry, which is all the link holds; it does not name the plant. The cause was not found and no storage part is named, so CAUSE becomes FAILURE FOUND. Reloading it cleared the fault.
+
+- `evidence`
+  - was: CAUSE
+  - now: FAILURE FOUND
+- `subtype`
+  - was: IBM System/7 contact data logger
+  - now: IBM System/7 contact data logger (no storage part named)
+
+## STO-013
+
+Why: Matches the NRC index entry, which is all the link holds; it does not name the plant. The cause was not found and no storage part is named, so CAUSE becomes FAILURE FOUND. Reloading it cleared the fault.
+
+- `evidence`
+  - was: CAUSE
+  - now: FAILURE FOUND
+- `subtype`
+  - was: IBM System/7 contact data logger
+  - now: IBM System/7 contact data logger (no storage part named)
+
+## STO-014
+
+Why: Matches the NRC index entry, which is all the link holds; it does not name the plant. No storage part is named. Subtype corrected.
+
+- `subtype`
+  - was: Primary and secondary data loggers
+  - now: Circuit board and typer in two data loggers (no storage part named)
+
+## STO-015
+
+Why: Quote sense matches; the scan is poor, and the plant and report number are not legible. A relay failed; no storage part is named. Subtype corrected.
+
+- `subtype`
+  - was: Data logger A/D converter (mercury-wetted relay)
+  - now: Mercury-wetted relay in a data logger A/D converter (no storage part named)
+
+## STO-017
+
+Why: Quote matches. The paper is dated 7 April 2006. A guide covering several missions, so FAILURE FOUND becomes STUDY.
+
+- `evidence`
+  - was: FAILURE FOUND
+  - now: STUDY
+- `year`
+  - was: 2005
+  - now: 2006
+- `report_id`
+  - was: EEPROM guideline 2005
+  - now: Guideline on commercial MNOS EEPROM, 7 April 2006
+
+## STO-018
+
+Why: Read whole on the NASA lessons site. Quote matches. The event was in February 2013. Erase counts and the part played by the flight software added.
+
+- `year`
+  - was: n.d.
+  - now: 2013
+- `event_summary`
+  - was: NASA lesson 11201: a single chip in the flash memory array generated errors during erase cycles (connectivity or infant mortality); spacecraft recovered by segregating the bad flash and using a half-size file system
+  - now: Mars rover Curiosity, six months after landing: one chip in the flash memory array gave errors during erase cycles, after about 50 erases of a rated 100,000; flight software errors made it worse, and the computer could not switch itself off; controllers swapped computers and later cut the bad flash out
+
+## STO-020
+
+Why: Quote matches. Laboratory test of two parts, so FAILURE FOUND becomes STUDY. The report was published in March 2009.
+
+- `evidence`
+  - was: FAILURE FOUND
+  - now: STUDY
+- `year`
+  - was: 2008
+  - now: 2009
+- `report_id`
+  - was: 2008 flash memory report
+  - now: JPL Publication 09-9
+
+## STO-021
+
+Why: Quote matches. A lessons paper from 2002, updated in 2013, so FAILURE FOUND becomes STUDY.
+
+- `evidence`
+  - was: FAILURE FOUND
+  - now: STUDY
+
+## STO-022
+
+Why: Quote matches. A review with laboratory tests, so FAILURE FOUND becomes STUDY.
+
+- `evidence`
+  - was: FAILURE FOUND
+  - now: STUDY
+
 ## Moved out
 
 - CON-032: It matched on the word connector. The H4 connector is a mechanical coupling on an offshore blowout preventer, and its bolts cracked. No electrical connector is involved. The facts in the row match the report. Moved on the owner's word, 2026-12-24.
@@ -1239,3 +1509,6 @@ Why: The paper was not opened. Two space reference sites confirm the cause. It f
 - IC-017: Software fault, no damaged part named. The report was read and names no damaged part. Moved on the owner's word, 2026-12-24.
 - IC-020: Software fault, no damaged part named. The report was read and names no damaged part. Moved on the owner's word, 2026-12-24.
 - IC-021: Software fault, no damaged part named. The report was read and names no damaged part. Moved on the owner's word, 2026-12-24.
+- ELM-026: Mechanical part only: the grease seal and bearing of a helicopter drive clutch. The report names no motor, generator or electrical part. The facts in the row match the report. Moved on the owner's word, 2026-12-24.
+- STO-019: No damaged part. The report, read whole, traces the resets to two wrong settings in the operating system; the flash memory was full, not faulty. Moved on the owner's word, 2026-12-24.
+- STO-026: No damaged part. The bulletin, read whole, says the drive may have been formatted wrongly at the factory; formatting it again is the repair. Moved on the owner's word, 2026-12-24.

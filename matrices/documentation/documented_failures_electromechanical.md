@@ -13,15 +13,15 @@ Suggested placement: `matrices/documented_failures_electromechanical.csv` and
 Family: the four electromechanical specs in `components/electromechanical/`
 (motors, relays, solenoids, switches). Same columns and evidence labels.
 
-## Counts (computed from the 32 CSV rows by tools/check_documented_failures.py)
+## Counts (computed from the 31 CSV rows by tools/check_documented_failures.py)
 
-By evidence: CAUSE 29 · FAILURE FOUND 3.
+By evidence: CAUSE 28 · FAILURE FOUND 3.
 
-By source: NTSB 12 · NRC LER 8 · NHTSA 6 · AAIB 1 · ATSB 1 · Engineering Failure Analysis (journal) 1 · NHTSA TSB 1 · NRC 30-day report 1 · Technical Safety BC 1.
+By source: NTSB 11 · NRC LER 8 · NHTSA 6 · AAIB 1 · ATSB 1 · Engineering Failure Analysis (journal) 1 · NHTSA TSB 1 · NRC 30-day report 1 · Technical Safety BC 1.
 
-By group: relay 18 · solenoid 6 · motor / generator 5 · switch / contactor 2 · mechanical drive part, no electrical part 1.
+By group: relay 18 · solenoid 6 · motor / generator 5 · switch / contactor 2.
 
-By check: CONFIRMED 16 · CORRECTED 7 · NOT REACHED 7 · COPY ONLY 1 · PARTLY 1.
+By check: CONFIRMED 17 · CORRECTED 8 · NOT REACHED 4 · COPY ONLY 1 · PARTLY 1.
 
 ## Failure modes seen (DERIVED)
 
@@ -41,7 +41,7 @@ Relays
 - trapped relay control wire (NHTSA 23V-828)
 
 Motors / generators
-- bearing failure -> binding / seizing -> smoke or fire (NTSB CHI96IA170, DEN08IA022, FTW95IA064, WPR20LA228)
+- bearing failure -> binding / seizing -> smoke or fire (NTSB CHI96IA170, DEN08IA022, FTW95IA064)
 - bearing electrical discharge damage (NTSB LAX07TA277)
 - uncontained generator rotor failure (NTSB ENG17IA017)
 
@@ -56,6 +56,11 @@ Solenoids
 Switches / contactors
 - contact switch opens unexpectedly -> loss of drive power (NHTSA 23V-110)
 - pressure switch molding fracture (NHTSA 20V-457)
+
+## Moved out
+
+ELM-026, a helicopter drive clutch, is in `matrices/documented_failures_moved_out.csv`. It has no
+electrical part.
 
 ## Gaps
 
@@ -87,5 +92,5 @@ Each row's result is in `matrices/documented_failures_checks.csv`, the autopsy f
 `matrices/documented_failures_autopsy.csv`, and every changed cell is in
 `documented_failures_changes.md`.
 
-- Not reached: ELM-004, ELM-022, ELM-023, ELM-024, ELM-025, ELM-030, ELM-032.
+- Not reached: ELM-004, ELM-022, ELM-024, ELM-032.
 - Read only in part, or only as a copy or abstract: ELM-002, ELM-009.

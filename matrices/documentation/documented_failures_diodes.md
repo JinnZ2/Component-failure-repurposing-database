@@ -29,7 +29,7 @@ By source: NRC LER 8 · NTSB 7 · NASA LLIS 2 · NASA NTRS 2 · NHTSA 2 · BEA 1
 
 By group: signal / rectifier / other diode 11 · zener diode 9 · photodiode 4 · LED / laser diode 3 · Schottky diode 1.
 
-By check: CONFIRMED 12 · CORRECTED 9 · NOT REACHED 4 · COPY ONLY 3.
+By check: CONFIRMED 13 · CORRECTED 9 · NOT REACHED 4 · COPY ONLY 2.
 
 ## Failure modes seen (DERIVED)
 
@@ -96,4 +96,4 @@ Each row's result is in `matrices/documented_failures_checks.csv`, the autopsy f
 `documented_failures_changes.md`.
 
 - Not reached: DIO-022, DIO-023, DIO-025, DIO-028.
-- Read only in part, or only as a copy or abstract: DIO-012, DIO-014, DIO-017.
+- Read only in part, or only as a copy or abstract: DIO-012, DIO-017.

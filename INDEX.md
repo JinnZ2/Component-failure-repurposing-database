@@ -38,10 +38,10 @@ This index provides **direct raw links** to every major file in the repository, 
 - [documented_failures_sensors.csv](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/matrices/documented_failures_sensors.csv)
 - [documented_failures_electromechanical.csv](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/matrices/documented_failures_electromechanical.csv)
 - [documented_failures_integrated_circuits.csv](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/matrices/documented_failures_integrated_circuits.csv)
+- [documented_failures_storage.csv](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/matrices/documented_failures_storage.csv)
 - [documented_failures_checks.csv](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/matrices/documented_failures_checks.csv)
 - [documented_failures_autopsy.csv](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/matrices/documented_failures_autopsy.csv)
 - [documented_failures_moved_out.csv](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/matrices/documented_failures_moved_out.csv)
-- [documented_failures_additions.csv](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/matrices/documented_failures_additions.csv)
 
 ---
 
@@ -177,6 +177,8 @@ This index provides **direct raw links** to every major file in the repository, 
 - [documented_failures_sensors.md](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/matrices/documentation/documented_failures_sensors.md)
 - [documented_failures_electromechanical.md](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/matrices/documentation/documented_failures_electromechanical.md)
 - [documented_failures_integrated_circuits.md](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/matrices/documentation/documented_failures_integrated_circuits.md)
+- [documented_failures_storage.md](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/matrices/documentation/documented_failures_storage.md)
+- [documented_failures_INDEX.md](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/matrices/documentation/documented_failures_INDEX.md)
 - [documented_failures_changes.md](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/matrices/documentation/documented_failures_changes.md)
 - [autopsies/README.md](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/matrices/documentation/autopsies/README.md)
 - [autopsies/autopsy_WPR20FA051.md](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/matrices/documentation/autopsies/autopsy_WPR20FA051.md)

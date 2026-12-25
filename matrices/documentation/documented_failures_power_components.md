@@ -17,13 +17,13 @@ evidence labels as the capacitor file.
 
 ## Counts (computed from the 57 CSV rows by tools/check_documented_failures.py)
 
-By evidence: CAUSE 38 · HAZARD 9 · FAILURE FOUND 6 · CONTEXT 3 · CLEARED 1.
+By evidence: CAUSE 37 · HAZARD 9 · FAILURE FOUND 7 · CONTEXT 3 · CLEARED 1.
 
 By source: NRC LER 18 · NTSB 12 · OSHA 10 · NHTSA 5 · BSEE 4 · NRC PNO 3 · NRC Event Notification 2 · CSB 1 · NHTSA TSB 1 · NRC Special Report 1.
 
 By group: transformer 23 · voltage regulator 19 · power diode / rectifier 15.
 
-By check: CONFIRMED 26 · CORRECTED 20 · NOT REACHED 10 · COPY ONLY 1.
+By check: CONFIRMED 27 · CORRECTED 24 · NOT REACHED 6.
 
 ## Failure modes seen (DERIVED)
 
@@ -88,5 +88,5 @@ Each row's result is in `matrices/documented_failures_checks.csv`, the autopsy f
 `matrices/documented_failures_autopsy.csv`, and every changed cell is in
 `documented_failures_changes.md`.
 
-- Not reached: PWR-015, PWR-016, PWR-018, PWR-019, PWR-022, PWR-023, PWR-042, PWR-045, PWR-046, PWR-047.
-- Read only in part, or only as a copy or abstract: PWR-024.
+- Not reached: PWR-015, PWR-016, PWR-018, PWR-019, PWR-022, PWR-023.
+- Read only in part, or only as a copy or abstract: none.

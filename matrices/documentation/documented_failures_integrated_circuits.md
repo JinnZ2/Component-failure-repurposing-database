@@ -68,8 +68,8 @@ software faults with no damaged part named.
 
 ## PROPOSED — failure modes inferred (no single named case)
 
-1. Withdrawn as an inference, there is a named case, found by Claude: NHTSA 21V-035
-   (ADD-001 in `matrices/documented_failures_additions.csv`).
+1. Withdrawn as an inference, there is a named case: NHTSA 21V-035
+   (STO-023 in `matrices/documented_failures_storage.csv`).
 2. Power-management regulator short circuit (from the repo's spec; no incident found).
 3. Cache errors / partial core failure (from the repo's processor spec; no incident found).
 4. Address line failure in a memory controller (from the repo's spec; no incident found).

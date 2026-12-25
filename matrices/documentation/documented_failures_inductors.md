@@ -23,13 +23,13 @@ inductor/transformer failure studies.
 
 ## Counts (computed from the 16 CSV rows by tools/check_documented_failures.py)
 
-By evidence: CAUSE 11 · FAILURE FOUND 3 · CONTEXT 1 · STUDY 1.
+By evidence: CAUSE 10 · FAILURE FOUND 4 · CONTEXT 1 · STUDY 1.
 
 By source: NTSB 6 · NHTSA 3 · NRC LER 2 · DRDC scientific letter 1 · LANL investigation report (DOE) 1 · NASA (Marshall / NAFP) 1 · NASA NEPP 1 · NASA NTRS 1.
 
 By group: coil 9 · inductor 2 · transformer 2 · choke / ballast 1 · filter inductor 1 · survey, inductors and transformers 1.
 
-By check: NOT REACHED 6 · CONFIRMED 4 · CORRECTED 4 · COPY ONLY 1 · PARTLY 1.
+By check: CONFIRMED 7 · CORRECTED 6 · NOT REACHED 2 · PARTLY 1.
 
 ## Failure modes seen (DERIVED)
 
@@ -85,5 +85,5 @@ Each row's result is in `matrices/documented_failures_checks.csv`, the autopsy f
 `matrices/documented_failures_autopsy.csv`, and every changed cell is in
 `documented_failures_changes.md`.
 
-- Not reached: IND-001, IND-002, IND-003, IND-004, IND-010, IND-016.
-- Read only in part, or only as a copy or abstract: IND-006, IND-015.
+- Not reached: IND-010, IND-016.
+- Read only in part, or only as a copy or abstract: IND-015.

@@ -15,13 +15,13 @@ edge connectors, pin headers). Same columns and evidence labels.
 
 ## Counts (computed from the 31 CSV rows by tools/check_documented_failures.py)
 
-By evidence: CAUSE 21 · FAILURE FOUND 4 · STUDY 4 · CONTEXT 1 · DEFECT ONLY 1.
+By evidence: CAUSE 19 · FAILURE FOUND 6 · STUDY 4 · CONTEXT 1 · DEFECT ONLY 1.
 
 By source: NHTSA 7 · NASA LLIS 6 · NTSB 6 · BSEE 3 · NRC LER 3 · NASA NTRS 2 · IEEE / NRC (paper) 1 · NRC / SANDIA 1 · NRC Bulletin 1 · NRC LER (Catawba 2) 1.
 
 By group: connector 19 · survey or general lesson 5 · pin / header connector 4 · circular (cannon plug) connector 3.
 
-By check: CONFIRMED 14 · CORRECTED 10 · NOT REACHED 6 · PARTLY 1.
+By check: CONFIRMED 14 · CORRECTED 14 · NOT REACHED 2 · PARTLY 1.
 
 ## Failure modes seen (DERIVED)
 
@@ -64,7 +64,7 @@ mechanical coupling, not an electrical connector.
    connector spec; no incident found).
 2. Housing fatigue / latch failure (from the repo's spec; no incident found).
 3. Solder-joint failure at a pin header (from the repo's spec; no incident found).
-4. Pin retention loss (contact backing out) from thermal cycling (basis withdrawn: thermal cycling is in neither summary, and neither report could be read).
+4. Pin retention loss (contact backing out) from thermal cycling (basis withdrawn: thermal cycling is not in CHI04FA031, nor in the summary of MIA95IA194, which could not be read).
 
 ## How to extend to the next family
 
@@ -78,5 +78,5 @@ Each row's result is in `matrices/documented_failures_checks.csv`, the autopsy f
 `matrices/documented_failures_autopsy.csv`, and every changed cell is in
 `documented_failures_changes.md`.
 
-- Not reached: CON-001, CON-002, CON-003, CON-005, CON-006, CON-013.
+- Not reached: CON-003, CON-013.
 - Read only in part, or only as a copy or abstract: CON-012.

@@ -15,13 +15,13 @@ power, RF, switching). Same columns and evidence labels.
 
 ## Counts (computed from the 23 CSV rows by tools/check_documented_failures.py)
 
-By evidence: CAUSE 14 · FAILURE FOUND 5 · STUDY 3 · DEFECT ONLY 1.
+By evidence: CAUSE 14 · FAILURE FOUND 4 · STUDY 3 · CONTEXT 1 · DEFECT ONLY 1.
 
 By source: NHTSA 5 · NRC LER 4 · NTSB 3 · BSEE 1 · Fraunhofer (public report) 1 · Manufacturer investigation report 1 · NASA (lesson learned) 1 · NASA / IEEE (NSREC) 1 · NASA LLIS 1 · NASA NEPP 1 · NASA NESC tech bulletin 1 · NASA NTRS 1 · NTSB safety recommendation 1 · Wind farm accident investigation (CN) 1.
 
 By group: transistor (not further stated) 8 · IGBT 7 · MOSFET 6 · BJT 1 · SCR / thyristor 1.
 
-By check: CONFIRMED 11 · NOT REACHED 5 · CORRECTED 4 · PARTLY 2 · COPY ONLY 1.
+By check: CONFIRMED 11 · CORRECTED 7 · NOT REACHED 3 · COPY ONLY 1 · PARTLY 1.
 
 ## Failure modes seen (DERIVED)
 
@@ -44,7 +44,7 @@ IGBT
 
 BJT / unspecified transistor
 - open transistor Q24 in anti-skid unit (NTSB ATL95IA043)
-- transistor in a temperature sensor unit (NTSB DEN99FA004)
+- transistor in a temperature sensor unit, melted in a crash into power lines (NTSB DEN99FA004)
 - working transistors oscillating and mimicking a real signal; none failed (NTSB R-09-23)
 - failed transistor in lead-lag amplifier -> spurious trip (NRC LER 88-001-01)
 - aging regulating transistors -> power supply failure -> trip (NRC LER 89-006-00)
@@ -96,5 +96,5 @@ Each row's result is in `matrices/documented_failures_checks.csv`, the autopsy f
 `matrices/documented_failures_autopsy.csv`, and every changed cell is in
 `documented_failures_changes.md`.
 
-- Not reached: TRN-002, TRN-003, TRN-019, TRN-021, TRN-022.
-- Read only in part, or only as a copy or abstract: TRN-010, TRN-016, TRN-020.
+- Not reached: TRN-019, TRN-021, TRN-022.
+- Read only in part, or only as a copy or abstract: TRN-016, TRN-020.
