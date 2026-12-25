@@ -178,6 +178,11 @@ This index provides **direct raw links** to every major file in the repository, 
 - [documented_failures_electromechanical.md](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/matrices/documentation/documented_failures_electromechanical.md)
 - [documented_failures_integrated_circuits.md](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/matrices/documentation/documented_failures_integrated_circuits.md)
 - [documented_failures_changes.md](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/matrices/documentation/documented_failures_changes.md)
+- [autopsies/README.md](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/matrices/documentation/autopsies/README.md)
+- [autopsies/autopsy_WPR20FA051.md](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/matrices/documentation/autopsies/autopsy_WPR20FA051.md)
+- [autopsies/autopsy_oconee2_1992.md](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/matrices/documentation/autopsies/autopsy_oconee2_1992.md)
+- [autopsies/autopsy_MIA99IA046.md](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/matrices/documentation/autopsies/autopsy_MIA99IA046.md)
+- [autopsies/autopsy_MIA98IA100.md](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/matrices/documentation/autopsies/autopsy_MIA98IA100.md)
 
 ---
 
