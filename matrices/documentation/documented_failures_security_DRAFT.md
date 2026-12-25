@@ -1,4 +1,4 @@
-# Security failures, family 13: DRAFT
+# Security failures, family 14: DRAFT
 
 Status: DRAFT and PROPOSED. Seven starter rows, drafted and checked by Claude, 2026-12-24. No other model has looked at them.
 The draft as first written is an earlier commit in the history of this table's path.
@@ -13,6 +13,8 @@ Scope: what failed, how it was seen, what it reached. No attack steps and no exp
 ## Counts (computed from the 7 CSV rows by tools/check_documented_failures.py)
 
 By evidence: CAUSE 4 · CONTEXT 1 · DEFECT ONLY 1 · FAILURE FOUND 1.
+
+By conditions: named 5 · VOID 2.
 
 By source: MITRE ATT&CK 2 · BSI, via PBS NOVA 1 · DHS NCCIC 1 · Institute for Science and International Security 1 · NHTSA Part 573 1 · Viasat 1.
 

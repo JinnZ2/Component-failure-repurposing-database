@@ -15,7 +15,9 @@ power, RF, switching). Same columns and evidence labels.
 
 ## Counts (computed from the 23 CSV rows by tools/check_documented_failures.py)
 
-By evidence: CAUSE 14 · FAILURE FOUND 4 · STUDY 3 · CONTEXT 1 · DEFECT ONLY 1.
+By evidence: CAUSE 11 · FAILURE FOUND 4 · FAILED HERE 3 · STUDY 3 · CONTEXT 1 · DEFECT ONLY 1.
+
+By conditions: named 18 · VOID 3 · NOT READ 2.
 
 By source: NHTSA 5 · NRC LER 4 · NTSB 3 · BSEE 1 · Fraunhofer (public report) 1 · Manufacturer investigation report 1 · NASA (lesson learned) 1 · NASA / IEEE (NSREC) 1 · NASA LLIS 1 · NASA NEPP 1 · NASA NESC tech bulletin 1 · NASA NTRS 1 · NTSB safety recommendation 1 · Wind farm accident investigation (CN) 1.
 

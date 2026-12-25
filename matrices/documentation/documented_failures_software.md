@@ -16,7 +16,9 @@ a new family, not one of the eleven hardware families.
 
 ## Counts (computed from the 28 CSV rows by tools/check_documented_failures.py)
 
-By evidence: CAUSE 19 · STUDY 4 · FAILURE FOUND 3 · CONTEXT 2.
+By evidence: CAUSE 15 · FAILED HERE 4 · STUDY 4 · FAILURE FOUND 3 · CONTEXT 2.
+
+By conditions: named 21 · VOID 6 · NOT READ 1.
 
 By source: NHTSA 6 · NTSB 5 · NRC LER 4 · CSB 3 · NASA LLIS 2 · KNKT 1 · MIT / NASA (paper) 1 · NASA (MCO Mission Failure Investigation Board) 1 · NASA NTRS (on the ATSB investigation) 1 · NHTSA TSB 1 · NRC / INL (PSAM 18) 1 · NRC paper 1 · TSB Canada 1.
 

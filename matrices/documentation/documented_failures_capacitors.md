@@ -31,31 +31,34 @@ fetched document. Not every report was read end to end (see Gaps).
 | report_id | report / recall / LER / accident number |
 | year | incident year (not report year) |
 | country | ISO-ish country name |
-| evidence | CAUSE / FAILURE FOUND / CONTEXT / HAZARD (below) |
+| evidence | CAUSE / FAILED HERE / FAILURE FOUND / CONTEXT / HAZARD and others (below; all labels are in the index) |
 | report_phrase | a short verbatim phrase from the report |
 | url | where the report was found |
 
 ## Evidence labels
 
-- **CAUSE** — the report's probable cause or finding names the capacitor.
+- **CAUSE** — the report's probable cause or finding names the capacitor and what led to it.
 - **FAILURE FOUND** — the report records a capacitor failure, but does not make it the probable cause.
 - **CONTEXT** — a capacitor was examined and reported, but the event is not attributed to it.
 - **HAZARD** — the capacitor was present as a stored-energy hazard (electrocution, arc flash); no component failure claimed.
-- **CLEARED** — the report was read and the part named in the row did not fail.
+- **FAILED HERE** (the owner's rule, 2026-12-24) — the report puts the failure at this part and does not say what led to it, or nobody has read the report yet.
+- **CLEARED** — the report was read and the part or robot named in the row did not fail.
 - **DEFECT ONLY** (added by Claude, PROPOSED) — a part was faulty, or could be, or misbehaved, and the report records no failure of it.
 - **STUDY** (added by Claude, PROPOSED) — a survey, a set of laboratory tests or a general lesson, not one event.
 
-Rule used for CAUSE in every table: the report's probable cause or a finding names the part itself as a cause. If it names only the unit around the part, calls the part a factor, or only suspects it, the label is FAILURE FOUND.
+Rule used for CAUSE in every table: the report's probable cause or a finding names the part itself as a cause, and the report names what led to it. If the report names only the unit around the part, calls the part a factor, or only suspects it, the label is FAILURE FOUND. If it names the part and no condition, the label is FAILED HERE.
 
 ## Counts (computed from the 48 CSV rows by tools/check_documented_failures.py)
 
-By evidence: CAUSE 25 · FAILURE FOUND 10 · HAZARD 8 · CONTEXT 2 · DEFECT ONLY 2 · CLEARED 1.
+By evidence: CAUSE 15 · FAILURE FOUND 11 · FAILED HERE 9 · HAZARD 8 · CONTEXT 2 · DEFECT ONLY 2 · CLEARED 1.
+
+By conditions: named 30 · VOID 12 · NOT READ 5 · NOT TIED 1.
 
 By source: OSHA 8 · NTSB 7 · NRC LER 6 · NASA NTRS 4 · NHTSA 4 · BSEE 3 · AAIB 2 · NRC Part 21 2 · RAIB 2 · AAIC Thailand 1 · AAIU Ireland 1 · ATSB 1 · CASA (Australia) 1 · CENIPA 1 · MAIB 1 · NRC RO 1 · NT WorkSafe 1 · TSB Canada 1 · TTSB 1.
 
 By group: type not stated 23 · power capacitor bank 6 · ceramic 3 · magneto 3 · motor capacitor 3 · tantalum 3 · aluminum electrolytic 2 · electrolytic, not further stated 2 · film 2 · not this part 1.
 
-By check: CORRECTED 19 · CONFIRMED 17 · NOT REACHED 7 · PARTLY 4 · COPY ONLY 1.
+By check: CORRECTED 20 · CONFIRMED 16 · NOT REACHED 7 · PARTLY 4 · COPY ONLY 1.
 
 ## Failure modes seen (DERIVED)
 

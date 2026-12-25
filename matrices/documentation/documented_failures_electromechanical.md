@@ -15,7 +15,9 @@ Family: the four electromechanical specs in `components/electromechanical/`
 
 ## Counts (computed from the 31 CSV rows by tools/check_documented_failures.py)
 
-By evidence: CAUSE 28 · FAILURE FOUND 3.
+By evidence: CAUSE 16 · FAILED HERE 12 · FAILURE FOUND 3.
+
+By conditions: named 18 · VOID 9 · NOT READ 2 · NOT TIED 2.
 
 By source: NTSB 11 · NRC LER 8 · NHTSA 6 · AAIB 1 · ATSB 1 · Engineering Failure Analysis (journal) 1 · NHTSA TSB 1 · NRC 30-day report 1 · Technical Safety BC 1.
 

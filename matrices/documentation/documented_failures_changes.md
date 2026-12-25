@@ -1,9 +1,9 @@
 # Changes made to the documented-failure tables
 
 Every cell that differs from the files as received, and why. Checked and changed by Claude, 2026-12-24.
-289 cells in 163 rows. The received files are the earlier commits marked "as received" on these paths.
+322 cells in 182 rows. Labels changed from CAUSE to FAILED HERE by the conditions rule are not listed cell by cell: `evidence_as_received` holds the old label in every row. The received files are the earlier commits marked "as received" on these paths.
 
-How the reports were read. For 110 rows the whole agency file (NTSB, NHTSA, BSEE) was downloaded and the quote was found in it: 104 by script, 6 by eye where the file is a scan or a footnote splits the line. "Read in the agency file" means the analysis and findings were read there, not every page. Fourteen NASA lesson pages and two NTSB reports (WPR20FA051, MIA98IA100) were read whole. The rest were read through a page reader that returns excerpts, not end to end.
+How the reports were read. For 131 rows the whole agency file (NTSB, NHTSA, BSEE, CSB, NASA) was downloaded and the quote was found in it: 122 by script, 9 by eye where the file is a scan, a picture or split by a footnote. "Read in the agency file" means the analysis and findings were read there, not every page. The rest were read through a page reader that returns excerpts, not end to end; about 60 of those were opened a second time and asked only for what led to the failure.
 Many of the older reports are poor scans. A quote marked as matching was seen in the reader's excerpt.
 
 Rows moved to `matrices/documented_failures_moved_out.csv` are listed at the end.
@@ -117,7 +117,7 @@ Why: Report number is not legible in the scan; CAP-028 cites it as an earlier re
 
 ## CAP-028
 
-Why: Report number not legible in the scan. Plant and part number added.
+Why: Report number not legible in the scan. Plant and part number added. The report rules out heat this time and says no reason was found.
 
 - `subtype`
   - was: Capacitor C2 (type not stated)
@@ -166,6 +166,14 @@ Why: Quote matches. The filing lists no failures in the field, so CAUSE becomes 
 - `evidence`
   - was: CAUSE
   - now: DEFECT ONLY
+
+## CAP-035
+
+Why: Quote matches. This is the supplier filing behind the other three: one defect, four rows. The filing leaves the cause line blank and says root cause work goes on, so CAUSE becomes FAILURE FOUND.
+
+- `evidence`
+  - was: CAUSE
+  - now: FAILURE FOUND
 
 ## CAP-038
 
@@ -1674,6 +1682,111 @@ Why: Read whole on the NASA lessons site. Quote matches. This row was STO-019 in
   - was: Flash memory overburdened -> reset loop
   - now: Two wrong settings -> files fill flash and system memory -> repeated resets
 
+## ROB-003
+
+Why: Read in the stored copy of the OSHA page. The robot did not strike anyone. Its arm was out of order, the worker took the parts out by hand, and the press closed. FAILURE FOUND becomes CONTEXT.
+
+- `evidence`
+  - was: FAILURE FOUND
+  - now: CONTEXT
+- `failure_mode`
+  - was: struck-or-crushed
+  - now: Robot arm out of order -> parts taken out by hand -> press closes
+- `event_summary`
+  - was: OSHA accident summary 159775.015 (2023-08-28), NAICS 326199, report 0453710: Employee Is Killed When Head Is Crushed Between Die
+  - now: OSHA accident summary 159775.015 (2023-08-28), NAICS 326199, report 0453710: injection molding press; its robot arm was out of order, the worker took parts out by hand, and the die closed; the worker died
+
+## ROB-004
+
+Why: Read in the stored copy of the OSHA page. It is a robot cell, a palletizer. Summary completed.
+
+- `event_summary`
+  - was: OSHA accident summary 151758.015 (2022-11-29), NAICS 322211, report 0830400: Employee Is Killed While Lubricating Machine Rollers
+  - now: OSHA accident summary 151758.015 (2022-11-29), NAICS 322211, report 0830400: worker lubricating conveyor rollers inside a live robotic palletizer cell; passing over the light sensor set the robot arm moving; the worker died
+
+## ROB-006
+
+Why: Read in the stored copy of the OSHA page. It is a robot, a gantry that moves parts between machines. Summary completed.
+
+- `event_summary`
+  - was: OSHA accident summary 140862.015 (2021-11-03), NAICS 336310, report 0524700: Employee Is Killed When Entangled In Machine
+  - now: OSHA accident summary 140862.015 (2021-11-03), NAICS 336310, report 0524700: worker repairing a switched-off machine, upper body through its part door; the gantry robot that serves the line was still live and struck the worker, who died
+
+## ROB-008
+
+Why: Read in the stored copy of the OSHA page. A gantry robot rejected a board and the board struck the worker, not the robot. Summary completed.
+
+- `event_summary`
+  - was: OSHA accident summary 120779.015 (2019-10-16), NAICS 327390, report 0418100: Employee Is Struck By Rejected Fiber Concrete Board And Crus
+  - now: OSHA accident summary 120779.015 (2019-10-16), NAICS 327390, report 0418100: worker entered an area chained off with lockout signs to free a jammed pallet; a gantry robot rejected a fiber concrete board, which crushed the worker against a stack of boards
+
+## ROB-023
+
+Why: Quote matches. Police say the taxi was turning from the correct lane and the pickup struck it. FAILURE FOUND becomes CLEARED.
+
+- `evidence`
+  - was: FAILURE FOUND
+  - now: CLEARED
+
+## ROB-025
+
+Why: The entry is EAISI-062, not 056. The date is a news date. Quote sense matches.
+
+- `report_id`
+  - was: EAISI-056
+  - now: EAISI-062
+
+## ROB-029
+
+Why: Matches. The date is on the page: 15 January 2026. It stood on the tracks about 15 minutes.
+
+- `year`
+  - was: n.d.
+  - now: 2026
+
+## ROB-032
+
+Why: The page dates it 26 October 2026, not 16 November. It calls the robot a Starship robot; one of its five reports says Bolt. Name left open.
+
+- `subtype`
+  - was: Delivery robot (Bolt)
+  - now: Delivery robot (Starship by the page, Bolt in one linked report)
+- `event_summary`
+  - was: Bolt delivery robot entered a pedestrian crossing on a red light in Tallinn (2026-11-16); a bus braked sharply and up to nine passengers were injured
+  - now: Delivery robot entered a pedestrian crossing on a red light in Tallinn (2026-10-26); a bus braked sharply and hit it; up to nine passengers were injured
+
+## ROB-034
+
+Why: Counts match. A study of 8,061 reports, not one event, so FAILURE FOUND becomes STUDY. The page notes no evidence that the robots used AI.
+
+- `evidence`
+  - was: FAILURE FOUND
+  - now: STUDY
+
+## ROB-035
+
+Why: Read in the agency table, whole narrative. It is the company's own report, not verified by the agency. FAILURE FOUND becomes CLEARED.
+
+- `evidence`
+  - was: FAILURE FOUND
+  - now: CLEARED
+
+## ROB-036
+
+Why: Read in the agency table, whole narrative. It is the company's own report, not verified by the agency. FAILURE FOUND becomes CLEARED.
+
+- `evidence`
+  - was: FAILURE FOUND
+  - now: CLEARED
+
+## ROB-037
+
+Why: The page gives two dates, 12 August and 2 July 2015. The name of the person who died is replaced by [worker].
+
+- `report_phrase`
+  - was: the received quote, which holds the name of the person who died
+  - now: A factory robot at the SKH Metals Factory in Manesar, India pierced and killed 24-year-old worker [worker] when [worker] reached behind the machine to dislodge a piece of metal stuck in the machine.
+
 ## SEC-001
 
 Why: Quote completed: the source goes on to say that questions remain.
@@ -1689,6 +1802,102 @@ Why: Read in the agency file. Quote matches. The maker says it has not determine
 - `evidence`
   - was: FAILURE FOUND
   - now: DEFECT ONLY
+
+## FBL-001
+
+Why: Quote matches. The lag is in the source: the nozzles followed the tail by about 0.1 second. Report number was empty.
+
+- `evidence`
+  - was: TO CHECK
+  - now: CAUSE
+- `report_id`
+  - was: (empty)
+  - now: VOID
+- `event_summary`
+  - was: YF-22: pitch oscillation between pilot and flight control on a low pass
+  - now: YF-22, Edwards Air Force Base, 25 April 1992: pitch oscillation between pilot and flight control at about 40 feet during a second go-around
+
+## FBL-002
+
+Why: Limits and delay match. The page gives no year, so 1993 becomes n.d.; it names the Stockholm Water Festival. A quote was added.
+
+- `evidence`
+  - was: TO CHECK
+  - now: CAUSE
+- `report_id`
+  - was: (empty)
+  - now: VOID
+- `year`
+  - was: 1993
+  - now: n.d.
+- `report_phrase`
+  - was: VOID
+  - now: The roll input was sufficient to drive the actuation to the deflection limit and shortly after the rate limit was reached.
+
+## FBL-003
+
+Why: Quote and crowd figures match. Report number was empty.
+
+- `evidence`
+  - was: TO CHECK
+  - now: CAUSE
+- `report_id`
+  - was: (empty)
+  - now: VOID
+
+## FBL-004
+
+Why: Quote and numbers match. The report describes no failed equipment and leaves about 100 MW of other trips open.
+
+- `evidence`
+  - was: TO CHECK
+  - now: CAUSE
+
+## FBL-005
+
+Why: Quote and threshold match. The record linked is one of the products, 85 units; its text covers both pumps. A recall, no event described.
+
+- `evidence`
+  - was: TO CHECK
+  - now: CAUSE
+
+## FBL-006
+
+Why: Numbers and date match. A press article. The quote was VOID and is now filled. Why one implant stopped in 2013 is not given.
+
+- `evidence`
+  - was: TO CHECK
+  - now: FAILURE FOUND
+- `report_id`
+  - was: (empty)
+  - now: VOID
+- `report_phrase`
+  - was: VOID
+  - now: No repairs or replacements are possible, however, for the implants themselves.
+
+## FBL-001
+
+Why: Quote matches. The lag is in the source: the nozzles followed the tail by about 0.1 second. Report number was empty.
+
+- `delay`
+  - was: rate limiting added lag
+  - now: nozzles lagged the tail by about 0.1 s; rate limits added more
+
+## FBL-004
+
+Why: Quote and numbers match. The report describes no failed equipment and leaves about 100 MW of other trips open.
+
+- `delay`
+  - was: VOID
+  - now: trip in 10 milliseconds
+
+## FBL-005
+
+Why: Quote and threshold match. The record linked is one of the products, 85 units; its text covers both pumps. A recall, no event described.
+
+- `any_part_failed`
+  - was: software
+  - now: YES (software)
 
 ## Moved out
 

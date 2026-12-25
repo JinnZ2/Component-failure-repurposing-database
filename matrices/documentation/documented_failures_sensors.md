@@ -15,7 +15,9 @@ optical, pressure, temperature). Same columns and evidence labels.
 
 ## Counts (computed from the 37 CSV rows by tools/check_documented_failures.py)
 
-By evidence: CAUSE 18 · FAILURE FOUND 10 · STUDY 5 · CONTEXT 3 · DEFECT ONLY 1.
+By evidence: CAUSE 10 · FAILURE FOUND 10 · FAILED HERE 8 · STUDY 5 · CONTEXT 3 · DEFECT ONLY 1.
+
+By conditions: named 24 · VOID 13.
 
 By source: NRC LER 11 · NTSB 8 · NHTSA 6 · NASA NTRS 3 · BSEE 2 · CSB 2 · NASA LLIS 2 · NASA NTRS (Apollo experience report) 1 · NHTSA ODI 1 · NTSB response 1.
 

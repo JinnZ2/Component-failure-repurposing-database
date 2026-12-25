@@ -17,7 +17,9 @@ labels as the other two files.
 
 ## Counts (computed from the 29 CSV rows by tools/check_documented_failures.py)
 
-By evidence: CAUSE 19 · FAILURE FOUND 6 · CONTEXT 2 · DEFECT ONLY 1 · HAZARD 1.
+By evidence: CAUSE 10 · FAILED HERE 9 · FAILURE FOUND 6 · CONTEXT 2 · DEFECT ONLY 1 · HAZARD 1.
+
+By conditions: named 19 · VOID 10.
 
 By source: NRC LER 8 · NTSB 7 · NASA NTRS 2 · NRC Special Report 2 · AAIB 1 · BSEE 1 · DOE ORPS (OSTI) 1 · ICIJ Medical Devices Database 1 · NASA LLIS 1 · NRC Part 21 1 · NRC RO 1 · NRC technical review 1 · OSHRC 1 · Technical Safety BC 1.
 

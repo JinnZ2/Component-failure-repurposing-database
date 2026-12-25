@@ -13,12 +13,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent / "matrices"
 FAMILIES = ("capacitors", "power_components", "resistors", "diodes", "transistors",
             "inductors", "connectors", "sensors", "electromechanical", "integrated_circuits", "storage",
-            "software", "security_DRAFT")
-WITH_DAMAGE = ("software", "security_DRAFT")
+            "software", "robotics", "security_DRAFT", "loops_DRAFT")
+EXTRA = {"software": ["damage_reached"], "security_DRAFT": ["damage_reached"],
+         "robotics": ["robot_state"],
+         "loops_DRAFT": ["sense", "compare", "act", "delay", "also_in_loop", "any_part_failed"]}
+TAIL = ["evidence_as_received", "conditions", "conditions_source"]
+KINDS = {"load", "heat", "water", "age", "install", "input", "make", "upkeep", "dirt",
+         "radiation", "guard"}
 COLUMNS = ["case_id", "subtype", "failure_mode", "event_summary", "source", "report_id",
            "year", "country", "evidence", "report_phrase", "url"]
-EVIDENCE = {"CAUSE", "FAILURE FOUND", "CONTEXT", "HAZARD", "CLEARED", "DEFECT ONLY", "STUDY"}
-INDEX_LABELS = ("CAUSE", "FAILURE FOUND", "CONTEXT", "HAZARD", "STUDY", "DEFECT ONLY", "CLEARED")
+INDEX_LABELS = ("CAUSE", "FAILED HERE", "FAILURE FOUND", "ALLEGED", "CONTEXT", "HAZARD", "STUDY",
+                "DEFECT ONLY", "CLEARED")
+EVIDENCE = set(INDEX_LABELS)
 STATUS = {"CONFIRMED", "CORRECTED", "PARTLY", "COPY ONLY", "NOT REACHED"}
 PART_STATE = {"FAILED FIRST", "HURT BY SOMETHING ELSE", "HEALTHY, FED A BAD INPUT",
               "HEALTHY, WRONG PLACE", "WRONG PART", "NOT THE PART", "NOT THERE",
@@ -40,6 +46,32 @@ def tally(values):
     return " · ".join(f"{k} {counts[k]}" for k in sorted(counts, key=lambda k: (-counts[k], k)))
 
 
+def named(conditions):
+    """Which of four a conditions cell is: named, NOT TIED, VOID or NOT READ."""
+    if conditions in ("VOID", "NOT READ"):
+        return conditions
+    return "NOT TIED" if conditions.startswith("NOT TIED: ") else "named"
+
+
+def condition_problems(row, status):
+    """The conditions rule: no CAUSE on a part unless the report says what led to it."""
+    text, evidence = (row.get("conditions") or "").strip(), row["evidence"]
+    if not text:
+        return ["empty conditions"]
+    kind, found = named(text), []
+    if evidence == "CAUSE" and kind != "named":
+        found.append(f"CAUSE with conditions {kind}")
+    if evidence == "FAILED HERE" and kind == "named":
+        found.append("FAILED HERE although a condition is named")
+    if kind == "NOT READ" and status != "NOT REACHED":
+        found.append("NOT READ, but the report was reached")
+    if kind == "VOID" and status == "NOT REACHED":
+        found.append("VOID, but nobody read the report: NOT READ")
+    if kind in ("named", "NOT TIED") and text.removeprefix("NOT TIED: ").split(":")[0] not in KINDS:
+        found.append("conditions do not start with a known kind")
+    return found
+
+
 def main():
     problems = []
     tables = {f: read(ROOT / f"documented_failures_{f}.csv") for f in FAMILIES}
@@ -48,13 +80,14 @@ def main():
     moved = read(ROOT / "documented_failures_moved_out.csv")
     rows = [r for f in FAMILIES for r in tables[f]]
     ids = [r["case_id"] for r in rows]
+    extra = {r["case_id"]: EXTRA.get(f, []) for f in FAMILIES for r in tables[f]}
 
     for case, count in Counter(ids + [r["case_id"] for r in moved]).items():
         if count > 1:
             problems.append(f"{case}: id used {count} times")
     for r in rows:
         case = r["case_id"]
-        if [c for c in r if c != "damage_reached"] != COLUMNS:
+        if list(r) != COLUMNS + extra[case] + TAIL:
             problems.append(f"{case}: columns differ")
         problems += [f"{case}: empty {c}" for c in r if not (r[c] or "").strip()]
         if r["evidence"] not in EVIDENCE:
@@ -62,6 +95,7 @@ def main():
         if case not in checks or case not in autopsy:
             problems.append(f"{case}: no check row or no autopsy row")
             continue
+        problems += [f"{case}: {p}" for p in condition_problems(r, checks[case]["status"])]
         if checks[case]["status"] not in STATUS:
             problems.append(f"{case}: unknown status {checks[case]['status']!r}")
         if autopsy[case]["part_state"] not in PART_STATE:
@@ -83,9 +117,6 @@ def main():
             elif bare(by_id[case]["report_id"]) != bare(by_id[other]["report_id"]):
                 problems.append(f"{case}: same_report {other} has another report number")
 
-    for f in FAMILIES:
-        if tables[f] and ("damage_reached" in tables[f][0]) != (f in WITH_DAMAGE):
-            problems.append(f"{f}: damage_reached column missing or not expected")
     for r in moved:
         if r["now_at"] != "no table" and r["now_at"] not in by_id:
             problems.append(f"{r['case_id']}: now_at {r['now_at']} is not in a table")
@@ -93,6 +124,7 @@ def main():
     for f in FAMILIES:
         note = (ROOT / "documentation" / f"documented_failures_{f}.md").read_text(encoding="utf-8")
         for name, values in (("evidence", [r["evidence"] for r in tables[f]]),
+                             ("conditions", [named(r["conditions"]) for r in tables[f]]),
                              ("source", [r["source"] for r in tables[f]]),
                              ("group", [checks[r["case_id"]]["group"] for r in tables[f] if r["case_id"] in checks]),
                              ("check", [checks[r["case_id"]]["status"] for r in tables[f] if r["case_id"] in checks])):
@@ -113,6 +145,11 @@ def main():
     for f in FAMILIES:
         print(f"  {f}: {len(tables[f])}")
     print("evidence:  ", tally(r["evidence"] for r in rows))
+    print("conditions:", tally(named(r["conditions"]) for r in rows))
+    cause = [r for r in rows if r["evidence_as_received"] == "CAUSE"]
+    print("CAUSE as received:", len(cause), "->", tally(
+        r["evidence"] + (f" ({named(r['conditions'])})" if r["evidence"] == "FAILED HERE" else "")
+        for r in cause))
     print("check:     ", tally(r["status"] for r in checks.values()))
     print("part_state:", tally(r["part_state"] for r in autopsy.values()))
     for p in problems:
