@@ -1,7 +1,7 @@
 # Changes made to the documented-failure tables
 
 Every cell that differs from the files as received, and why. Checked and changed by Claude, 2026-12-24.
-253 cells in 147 rows. The received files are the earlier commits marked "as received" on these paths.
+289 cells in 163 rows. The received files are the earlier commits marked "as received" on these paths.
 
 How the reports were read. For 110 rows the whole agency file (NTSB, NHTSA, BSEE) was downloaded and the quote was found in it: 104 by script, 6 by eye where the file is a scan or a footnote splits the line. "Read in the agency file" means the analysis and findings were read there, not every page. Fourteen NASA lesson pages and two NTSB reports (WPR20FA051, MIA98IA100) were read whole. The rest were read through a page reader that returns excerpts, not end to end.
 Many of the older reports are poor scans. A quote marked as matching was seen in the reader's excerpt.
@@ -1502,13 +1502,201 @@ Why: Quote matches. A review with laboratory tests, so FAILURE FOUND becomes STU
   - was: FAILURE FOUND
   - now: STUDY
 
+## SW-005
+
+Why: Read in a third-party copy. Probable cause is the crew landing on the wrong runway; the reset was a distraction, so CAUSE becomes FAILURE FOUND. Summary completed.
+
+- `evidence`
+  - was: CAUSE
+  - now: FAILURE FOUND
+- `event_summary`
+  - was: Dual FMC reset during flight; the issue was with the system's software, known before the incident; a fix had been released about one month earlier; a procedural workaround existed
+  - now: Boeing 737-9 at Pittsburgh: both flight management computers reset during the approach; the crew landed on the wrong parallel runway; the software issue was already known and a fix was about one month old; nobody hurt, no damage
+
+## SW-007
+
+Why: Read as the abstract on the NASA record page. The row named the wrong flight: the 2007 paper is about a Boeing 777-200 on 1 August 2005, not the 2008 A330 upset. Event, year, number and source corrected.
+
+- `year`
+  - was: 2008
+  - now: 2005
+- `report_id`
+  - was: AO-2008-070
+  - now: NTRS 20070034017
+- `source`
+  - was: ATSB (via NASA NTRS)
+  - now: NASA NTRS (on the ATSB investigation)
+- `failure_mode`
+  - was: Anomaly in original software not detected in certification
+  - now: Anomaly in original software -> readings from a known faulty accelerometer were used -> upset in flight
+- `event_summary`
+  - was: Qantas A330 in-flight upset (ATSB AO-2008-070): the ADIRU anomaly had existed in the original ADIRU software and had not been detected in the testing and certification process
+  - now: Boeing 777-200, Australia to Malaysia, 1 August 2005: a significant upset on autopilot; the software let readings from an accelerometer already known to be faulty reach the flight computers; the anomaly had been there from the start and testing and certification had not found it
+
+## SW-014
+
+Why: Read in the agency file. Quote matches. Same recall as TRN-010. The row left out the damage: the software could wreck transistors first. Failure mode and summary corrected.
+
+- `failure_mode`
+  - was: ECU reset -> hybrid system shutdown
+  - now: Software overheats inverter transistors -> transistors damaged -> fail-safe mode; rarely the ECU resets and the hybrid system shuts down
+- `event_summary`
+  - was: Toyota hybrid: in limited instances the motor/generator ECU could reset, causing the hybrid system to shut down and the vehicle to stop while being driven
+  - now: Toyota hybrid: under high load the control software could damage transistors in the inverter; in most cases the car goes into fail-safe mode; in limited instances the motor/generator ECU could reset and the car stop while being driven
+
+## SW-017
+
+Why: Quote matches. SW-018 is another revision of the same report: count once. The error sat in the simulator. The report puts the root cause on engineering rigor, so CAUSE becomes FAILURE FOUND.
+
+- `evidence`
+  - was: CAUSE
+  - now: FAILURE FOUND
+- `subtype`
+  - was: Integrated control system (ICS) controller software
+  - now: Plant simulator, model of the feedwater controller
+- `failure_mode`
+  - was: Unknown software error -> simulator did not match plant
+  - now: Simulator did not match the plant -> control settings set wrong -> two scrams during testing
+
+## SW-018
+
+Why: Quote matches. SW-017 is another revision of the same report: count once. The error sat in the simulator. The report puts the root cause on engineering rigor, so CAUSE becomes FAILURE FOUND.
+
+- `evidence`
+  - was: CAUSE
+  - now: FAILURE FOUND
+- `subtype`
+  - was: Integrated control system (ICS) controller software
+  - now: Plant simulator, model of the feedwater controller
+- `failure_mode`
+  - was: Unknown software error -> scrams during testing
+  - now: Simulator did not match the plant -> control settings set wrong -> two scrams during testing
+
+## SW-019
+
+Why: Quote sense matches. The number 79 is not in the document: it counts 143 software events in reports from 1994 to 1998. Subtype and summary corrected. A survey, so FAILURE FOUND becomes STUDY.
+
+- `evidence`
+  - was: FAILURE FOUND
+  - now: STUDY
+- `source`
+  - was: NRC NUREG/CR study
+  - now: NRC paper
+- `subtype`
+  - was: Nuclear I&C software (LER review, 79 events)
+  - now: Nuclear I&C software (review of 143 software events)
+- `event_summary`
+  - was: NRC review of 79 LERs on computer-based digital systems: software errors categorised; requirements errors plus incomplete software together over 53% of the software errors found in LERs
+  - now: NRC paper on instrument and control failures in reports from 1994 to 1998: 143 software events sorted by kind; requirements errors and incomplete software together make over 53% of them
+
+## SW-020
+
+Why: Quote and counts match. The conference is PSAM 18, July 2026, not 2018. A survey, so FAILURE FOUND becomes STUDY.
+
+- `evidence`
+  - was: FAILURE FOUND
+  - now: STUDY
+- `year`
+  - was: 2018
+  - now: 2026
+- `source`
+  - was: NRC / INL (PSAM 2018)
+  - now: NRC / INL (PSAM 18)
+
+## SW-021
+
+Why: Quote found in the board report on a NASA site. The old link is dead; link replaced.
+
+- `url`
+  - was: https://discovery.larc.nasa.gov/PDF_FILES/mco_report_2.pdf
+  - now: https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf
+
+## SW-022
+
+Why: Read whole on the NASA lessons site. Quote matches. A general lesson dated June 2009, so FAILURE FOUND becomes STUDY.
+
+- `evidence`
+  - was: FAILURE FOUND
+  - now: STUDY
+- `year`
+  - was: n.d.
+  - now: 2009
+
+## SW-023
+
+Why: The site did not answer. A study by its own words, so FAILURE FOUND becomes STUDY.
+
+- `evidence`
+  - was: FAILURE FOUND
+  - now: STUDY
+
+## SW-024
+
+Why: Read in the agency file. Quote matches. The file is the transcript of a public board meeting. Damage and injuries added.
+
+- `failure_mode`
+  - was: Programming error -> hydraulic shock -> ammonia release
+  - now: Programming error -> hydraulic shock -> weld and pipe rupture -> ammonia release
+- `event_summary`
+  - was: Millard Refrigerated Services, 2010: an operator cleared an alarm, resetting the defrost cycle; a programming error in the control system let the evaporator go from defrost to refrigeration without bleeding hot gas; hydraulic shock; 32,100 lb ammonia released
+  - now: Millard Refrigerated Services, 2010: after a power outage an operator cleared alarms and the defrost cycle reset; a programming error let the evaporator go from defrost to refrigeration without bleeding hot gas; the shock cracked a manifold weld and a pipe; 32,100 lb ammonia released; 153 people hurt
+
+## SW-025
+
+Why: Read in the agency file. Quote matches. The software did what it was set to do. Failure mode corrected. CONTEXT fits.
+
+- `failure_mode`
+  - was: Unanticipated control system data changes did not trigger alarms
+  - now: Pump seal fails -> readings change but never reach an alarm limit -> nobody warned -> tank farm fire
+
+## SW-026
+
+Why: Read in the agency file. Quote matches. The software gave the alert and held the step; it was overridden by hand. Failure mode and summary corrected. CONTEXT fits.
+
+- `failure_mode`
+  - was: Control system alerted EO injection failure; leak
+  - now: Control system alerted, cycle aborted; safeguard then overridden by password -> explosion
+- `event_summary`
+  - was: Sterigenics, 2004: the Antares control system alerted operators of an EO injection failure during a cycle in Chamber 7; ethylene oxide leaked from the chamber door
+  - now: Sterigenics, 2004: the control system alerted operators of an EO injection failure in Chamber 7 and the cycle was aborted; during maintenance a password was used to skip the gas wash with about 50 lb of gas still inside; it reached an open flame and exploded; four workers hurt
+
+## SW-027
+
+Why: Read whole on the NASA lessons site. Quote matches. This row was STO-019 in the storage table. The flash memory was full, not faulty. The event was in January 2004.
+
+- `year`
+  - was: n.d.
+  - now: 2004
+- `subtype`
+  - was: Flash memory (file system overburden)
+  - now: Flight computer operating system settings (file and memory management)
+- `failure_mode`
+  - was: Flash memory overburdened -> reset loop
+  - now: Two wrong settings -> files fill flash and system memory -> repeated resets
+
+## SEC-001
+
+Why: Quote completed: the source goes on to say that questions remain.
+
+- `report_phrase`
+  - was: Stuxnet is a reasonable explanation for the apparent damage to module A26.
+  - now: Although Stuxnet is a reasonable explanation for the apparent damage to module A26, questions remain about this conclusion.
+
+## SEC-005
+
+Why: Read in the agency file. Quote matches. The maker says it has not determined that this is a defect. No failure is recorded, so FAILURE FOUND becomes DEFECT ONLY.
+
+- `evidence`
+  - was: FAILURE FOUND
+  - now: DEFECT ONLY
+
 ## Moved out
 
 - CON-032: It matched on the word connector. The H4 connector is a mechanical coupling on an offshore blowout preventer, and its bolts cracked. No electrical connector is involved. The facts in the row match the report. Moved on the owner's word, 2026-12-24.
-- IC-016: Software fault, no damaged part named. The report was read and names no damaged part. Moved on the owner's word, 2026-12-24.
-- IC-017: Software fault, no damaged part named. The report was read and names no damaged part. Moved on the owner's word, 2026-12-24.
-- IC-020: Software fault, no damaged part named. The report was read and names no damaged part. Moved on the owner's word, 2026-12-24.
-- IC-021: Software fault, no damaged part named. The report was read and names no damaged part. Moved on the owner's word, 2026-12-24.
+- IC-016: Software fault, no damaged part named. The report was read and names no damaged part. Moved on the owner's word, 2026-12-24; now SW-009 in the software table.
+- IC-017: Software fault, no damaged part named. The report was read and names no damaged part. Moved on the owner's word, 2026-12-24; now SW-012 in the software table.
+- IC-020: Software fault, no damaged part named. The report was read and names no damaged part. Moved on the owner's word, 2026-12-24; now SW-010 in the software table.
+- IC-021: Software fault, no damaged part named. The report was read and names no damaged part. Moved on the owner's word, 2026-12-24; now SW-011 in the software table.
 - ELM-026: Mechanical part only: the grease seal and bearing of a helicopter drive clutch. The report names no motor, generator or electrical part. The facts in the row match the report. Moved on the owner's word, 2026-12-24.
-- STO-019: No damaged part. The report, read whole, traces the resets to two wrong settings in the operating system; the flash memory was full, not faulty. Moved on the owner's word, 2026-12-24.
-- STO-026: No damaged part. The bulletin, read whole, says the drive may have been formatted wrongly at the factory; formatting it again is the repair. Moved on the owner's word, 2026-12-24.
+- STO-019: No damaged part. The report, read whole, traces the resets to two wrong settings in the operating system; the flash memory was full, not faulty. Moved on the owner's word, 2026-12-24; now SW-027 in the software table.
+- STO-026: No damaged part. The bulletin, read whole, says the drive may have been formatted wrongly at the factory; formatting it again is the repair. Moved on the owner's word, 2026-12-24; now SW-028 in the software table.

@@ -1,10 +1,10 @@
-# Documented failures: index of the 11 family files
+# Documented failures: index of the 13 family files
 
 This is the corrected copy. The index as received is an earlier commit in the history of this path.
 The counts are of the corrected tables. `tools/check_documented_failures.py` compares them with the files.
 
 Same columns in every table: case_id, subtype, failure_mode, event_summary, source, report_id,
-year, country, evidence, report_phrase, url
+year, country, evidence, report_phrase, url. Software and security carry one more, damage_reached.
 
 Evidence labels:
 
@@ -28,12 +28,16 @@ Rule used for CAUSE in every table: the report's probable cause or a finding nam
 | integrated_circuits | 17 | 10 | 2 | 0 | 0 | 5 | 0 | 0 | 2 |
 | power_components | 57 | 37 | 7 | 3 | 9 | 0 | 0 | 1 | 6 |
 | resistors | 29 | 19 | 6 | 2 | 1 | 0 | 1 | 0 | 1 |
+| security_DRAFT | 7 | 4 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
 | sensors | 37 | 18 | 10 | 3 | 0 | 5 | 1 | 0 | 1 |
+| software | 28 | 19 | 3 | 2 | 0 | 4 | 0 | 0 | 3 |
 | storage | 25 | 9 | 7 | 5 | 0 | 4 | 0 | 0 | 4 |
 | transistors | 23 | 14 | 4 | 1 | 0 | 3 | 1 | 0 | 3 |
-| **total** | 342 | 210 | 62 | 20 | 18 | 23 | 7 | 2 | 36 |
+| **total** | 377 | 233 | 66 | 23 | 18 | 27 | 8 | 2 | 39 |
 
-350 rows were received. 8 moved out, kept whole in `matrices/documented_failures_moved_out.csv`.
+376 rows were received in twelve families. 8 left the table they came in; the originals are kept whole in
+`matrices/documented_failures_moved_out.csv`. Six of them now sit in the software table, two in no table.
+Security is a separate DRAFT of seven rows by Claude, not received from anyone.
 
 Companion files, one row per case: `documented_failures_checks.csv` (was the report read, does the row hold) and
 `documented_failures_autopsy.csv` (what failed first, what it hurt). Every changed cell: `documented_failures_changes.md`.
@@ -42,5 +46,5 @@ Cross-file note: power-diode rows sit in the power-components file (PWR-024 to P
 power-transformer rows sit there too and overlap the inductor family's transformer spec;
 photodiode rows sit in the diodes file; RTD rows sit in the sensors file.
 
-Known gaps: three CSB rows only (PWR-013 Arkema, SEN-034, SEN-035); OSHA rows only in capacitors and power components;
+Known gaps: CSB rows: PWR-013 Arkema, SEN-034, SEN-035, SW-024, SW-025, SW-026; OSHA rows only in capacitors and power components;
 no systematic FAA SDR query; no repurposed-part incident.

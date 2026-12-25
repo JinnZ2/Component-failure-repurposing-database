@@ -55,7 +55,7 @@ SD card / SSD
 ## Moved out
 
 STO-019 and STO-026 are in `matrices/documented_failures_moved_out.csv`. Neither report names a
-damaged part.
+damaged part. They now sit in the software table as SW-027 and SW-028.
 
 ## Gaps
 

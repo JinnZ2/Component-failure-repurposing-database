@@ -12,7 +12,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / "matrices"
 FAMILIES = ("capacitors", "power_components", "resistors", "diodes", "transistors",
-            "inductors", "connectors", "sensors", "electromechanical", "integrated_circuits", "storage")
+            "inductors", "connectors", "sensors", "electromechanical", "integrated_circuits", "storage",
+            "software", "security_DRAFT")
+WITH_DAMAGE = ("software", "security_DRAFT")
 COLUMNS = ["case_id", "subtype", "failure_mode", "event_summary", "source", "report_id",
            "year", "country", "evidence", "report_phrase", "url"]
 EVIDENCE = {"CAUSE", "FAILURE FOUND", "CONTEXT", "HAZARD", "CLEARED", "DEFECT ONLY", "STUDY"}
@@ -26,6 +28,11 @@ PART_STATE = {"FAILED FIRST", "HURT BY SOMETHING ELSE", "HEALTHY, FED A BAD INPU
 def read(path):
     with open(path, newline="", encoding="utf-8") as handle:
         return list(csv.DictReader(handle))
+
+
+def bare(report_id):
+    """A report number without its two-digit revision: 10-002-01 is 10-002."""
+    return report_id[:-3] if report_id[-3:-2] == "-" and report_id[-2:].isdigit() and report_id.count("-") > 1 else report_id
 
 
 def tally(values):
@@ -47,9 +54,9 @@ def main():
             problems.append(f"{case}: id used {count} times")
     for r in rows:
         case = r["case_id"]
-        if list(r) != COLUMNS:
+        if [c for c in r if c != "damage_reached"] != COLUMNS:
             problems.append(f"{case}: columns differ")
-        problems += [f"{case}: empty {c}" for c in COLUMNS if not (r[c] or "").strip()]
+        problems += [f"{case}: empty {c}" for c in r if not (r[c] or "").strip()]
         if r["evidence"] not in EVIDENCE:
             problems.append(f"{case}: unknown evidence label {r['evidence']!r}")
         if case not in checks or case not in autopsy:
@@ -73,8 +80,15 @@ def main():
             pairs.add(tuple(sorted((case, other))))
             if checks.get(other, {}).get("same_report") != case:
                 problems.append(f"{case}: same_report {other} does not point back")
-            elif by_id[case]["report_id"] != by_id[other]["report_id"]:
+            elif bare(by_id[case]["report_id"]) != bare(by_id[other]["report_id"]):
                 problems.append(f"{case}: same_report {other} has another report number")
+
+    for f in FAMILIES:
+        if tables[f] and ("damage_reached" in tables[f][0]) != (f in WITH_DAMAGE):
+            problems.append(f"{f}: damage_reached column missing or not expected")
+    for r in moved:
+        if r["now_at"] != "no table" and r["now_at"] not in by_id:
+            problems.append(f"{r['case_id']}: now_at {r['now_at']} is not in a table")
 
     for f in FAMILIES:
         note = (ROOT / "documentation" / f"documented_failures_{f}.md").read_text(encoding="utf-8")

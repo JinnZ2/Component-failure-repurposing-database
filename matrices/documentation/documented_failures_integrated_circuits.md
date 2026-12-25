@@ -54,7 +54,7 @@ Memory
 ## Moved out
 
 IC-016, IC-017, IC-020 and IC-021 are in `matrices/documented_failures_moved_out.csv`. They are
-software faults with no damaged part named.
+software faults with no damaged part named, and now sit in the software table as SW-009, 012, 010 and 011.
 
 ## Gaps
 
