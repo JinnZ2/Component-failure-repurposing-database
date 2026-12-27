@@ -82,15 +82,20 @@ a board. Two name the same pin. The channel files are left as they are; the row 
 
 State on 2026-12-27: no model family outside Claude has read this version. GPT (fail) and
 Gemini (hold) each read the first version, `98c1f6e`, without seeing the other's answer.
-Claude wrote both versions and checked their points at the sources.
+Grok read part of the second, `336b667`, and passed it. That is
+[not a pass on the page](https://github.com/JinnZ2/JinnZ2/blob/main/dispatch/returns/WO-FAILSHAPE2/CLAUDE_CHECK.md):
+it covers what happened in two rows and the checker, Lime for lemon is UNASSESSED, and five
+rows are NOT DONE. Claude wrote all versions and checked each point at the sources.
 
-Changed since they looked:
+Changed since GPT and Gemini looked:
 
 ```
 page      steps 6 and 7; the OWED shapes; satellites as a count, not a rate
 table     Eastern 855: two mechanics, not one hand. The first version was wrong
           lime for lemon: two conditions instead of one
           Silver Bridge: new row
+          Eastern 855 and Silver Bridge, after Grok's look: the causes the NTSB names,
+          which Claude's rows had left out
           fallback channels: supply not written, instead of one board
 checker   stops a made-up status, an empty table, a missing source;
           lets loads and drawing numbers through; asks for a second look at software words
@@ -102,8 +107,8 @@ Most worth checking, first one first:
 | Row | What to check | What was read | Still open |
 |---|---|---|---|
 | Lime for lemon | Do both conditions stand: no juice in the sledge rations, and a weaker substitute on the ships? | The 1877 report as excerpts from the first part of its [scan text](https://archive.org/details/b24397945), Hansard and two later papers as excerpts. The 1877 BMJ pages were not opened | How much each condition did is VOID. On the ships it was one man on each, 2 of 60 cases. The 1918 strength tests used other juice, so what the 1875 juice held is VOID |
-| Two bars, one pin | Does the relation hold: two parts that carry the load only together? | One NTSB page | No outside look at all |
-| One missing seal, three engines | Is the shared thing the belief that the seals came fitted? | The NTSB report | The new wording has had no outside look |
+| Two bars, one pin | Is the NTSB's cause given right, and does the relation hold beside it: two parts that carry the load only together? | One NTSB page | Grok matched what happened. The cause and the relation have had no outside look |
+| One missing seal, three engines | Are the NTSB's three causes given right, with the belief that the seals came fitted only as something that may have influenced the mechanics? | The NTSB report, 11 pages of the scan | Grok matched what happened, partly through secondary accounts. The new wording has had no outside look |
 | Tin whiskers on satellite relays | 34 launched, 30 in orbit, 8 on NASA's list | One launch table, NASA's list, one operator's filing | 8 is a floor. No rate can be taken from it |
 | The checker | Can a software failure in plain words still get in? | Trial rows from both reviews, rerun | Yes, it can. A person has to read each row |
 
