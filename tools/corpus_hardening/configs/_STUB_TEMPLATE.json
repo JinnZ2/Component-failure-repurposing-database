@@ -23,7 +23,7 @@
   "ci_python_versions": ["3.10", "3.11", "3.12"],
   "abstract": "TODO: short abstract for CITATION.cff",
   "authors": [
-    {"name": "Kavik JinnZ", "family-names": "JinnZ", "given-names": "Kavik", "affiliation": "JinnZ2 CC0 Foundation"},
+    {"name": "JinnZ2", "family-names": "JinnZ2", "affiliation": "JinnZ2 CC0 Foundation"},
     {"name": "The Mighty Atom", "family-names": "The Mighty Atom", "affiliation": "JinnZ2 CC0 Foundation"}
   ]
 }

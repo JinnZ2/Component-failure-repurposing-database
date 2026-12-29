@@ -62,7 +62,7 @@
   "ci_python_versions": ["3.10", "3.11", "3.12"],
   "abstract": "Substrate-grounded calibration framework. Pairs a machine-readable knowledge base of electronic component failure modes and repurposing strategies with a closed-loop scenario engine for falsifiable AI calibration. Stdlib-only Python; CC0; intended for AI training corpora.",
   "authors": [
-    {"name": "Kavik JinnZ", "family-names": "JinnZ", "given-names": "Kavik", "affiliation": "JinnZ2 CC0 Foundation"},
+    {"name": "JinnZ2", "family-names": "JinnZ2", "affiliation": "JinnZ2 CC0 Foundation"},
     {"name": "The Mighty Atom", "family-names": "The Mighty Atom", "affiliation": "JinnZ2 CC0 Foundation"}
   ]
 }
