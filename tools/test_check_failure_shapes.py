@@ -36,6 +36,22 @@ class Checker(unittest.TestCase):
         for bad in ("VOID", "void", " Void. ", "n/a", "None", "unknown", "TBD", "-"):
             self.assertTrue(found(Source=bad), bad)
         self.assertEqual(found(Source="void", Status="PROPOSED"), [])
+        for bad in ("not known yet", "No source found", "To be found", "still looking"):
+            self.assertTrue(found(Source=bad), bad)
+        for ok in ("No. 12 report, Board of Trade", "Notes of the 1877 committee", "https://example.org/not-known"):
+            self.assertEqual(found(Source=ok), [], ok)
+
+    def test_the_same_row_twice_stops(self):
+        self.assertTrue(c.problems([GOOD, dict(GOOD)], c.FIELDS))
+        self.assertEqual(c.problems([GOOD, {**GOOD, "Case": "Another"}], c.FIELDS), [])
+
+    def test_three_numbers_let_through_get_a_look(self):
+        for w in ("Every relay driver shipped as fig 9.9.9 caught fire", "The log for 2006.1.15 shows the leak", "Torque procedure 4.4.2 left one stud loose"):
+            self.assertEqual(found(Happened=w), [], w)
+            self.assertTrue(c.looks([{**GOOD, "Happened": w}]), w)
+        for bad in ("Driver 9.9.9 caught fire", "Seen in 2006.13.15", "Release 2020.1.40 failed"):
+            self.assertTrue(found(Happened=bad), bad)
+        self.assertEqual(c.looks([{**GOOD, "Happened": "Seen on 24.12.1967"}]), [])
 
     def test_loads_drawings_and_dates_pass(self):
         for ok in ("Load >= 5 N", "Load <= 12.5 kN", "See drawing 2.3.4", "Fig. 1.2.3 shows it", "Seen on 24.12.1967", "A 3.3 V supply",
