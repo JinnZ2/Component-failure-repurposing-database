@@ -16,7 +16,7 @@ a new family, not one of the eleven hardware families.
 
 ## Counts (computed from the 28 CSV rows by tools/check_documented_failures.py)
 
-By evidence: CAUSE 14 · FAILED HERE 7 · STUDY 4 · CONTEXT 2 · FAILURE FOUND 1.
+By evidence: CAUSE 12 · FAILED HERE 7 · STUDY 4 · CONTEXT 2 · POSSIBLE CAUSE 2 · FAILURE FOUND 1.
 
 By conditions: named 19 · VOID 5 · NOT READ 3 · NOT TIED 1.
 

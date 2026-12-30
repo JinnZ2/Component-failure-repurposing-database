@@ -18,13 +18,13 @@ READ, UNREAD = "whole report", "quoted phrase in this table; report not opened"
 
 
 def draw(*lines, unread=False):
-    """'a => b' is SHOWN, 'a -> b' is NOT TIED, 'VOID => b' is VOID."""
+    """'a => b' is SHOWN, 'a ?> b' is MAY, 'a -> b' is NOT TIED, 'VOID => b' is VOID."""
     arrows = []
     for line in lines:
-        shown = " => " in line
-        src, dst = line.split(" => " if shown else " -> ")
-        tie = "VOID" if src == "VOID" else "SHOWN" if shown else "NOT TIED"
-        checked = "NOT READ" if unread else "WORDS HELD" if tie == "SHOWN" else "LOOKED"
+        sign, tie = next(p for p in ((" => ", "SHOWN"), (" ?> ", "MAY"), (" -> ", "NOT TIED")) if p[0] in line)
+        src, dst = line.split(sign)
+        tie = "VOID" if src == "VOID" else tie
+        checked = "NOT READ" if unread else "WORDS HELD" if tie in FA.PUSH else "LOOKED"
         arrows.append({"case_id": "X-1", "from": src, "to": dst, "tie": tie,
                        "checked": checked, "basis": "a test"})
     return arrows
@@ -58,8 +58,8 @@ class TestMistakes(unittest.TestCase):
     def test_shared_source_read_as_a_loop(self):
         fan = draw("input: line fault => PART: inverter A shuts off", "input: line fault => inverter B shuts off",
                    "PART: inverter A shuts off => power lost", "inverter B shuts off => power lost")
-        ring = draw("load: walkers => PART: deck moves", "PART: deck moves => walkers step wider",
-                    "walkers step wider => PART: deck moves")
+        ring = draw("load: walkers => PART: deck moves", "PART: deck moves => walkers fall into step",
+                    "walkers fall into step => PART: deck moves")
         self.assertFalse(FA.loop(fan))
         self.assertTrue(FA.loop(ring))
         self.holds(fan)
@@ -101,6 +101,23 @@ class TestMistakes(unittest.TestCase):
         self.refused(draw("make: unknown error => PART: controller stops", "PART: controller stops => trip"),
                      "an unknown drawn as a cause")
         self.holds(draw("VOID => PART: controller stops", "PART: controller stops => trip"))
+
+    def test_a_may_read_as_a_finding(self):
+        may = draw("water: a leak ?> PART: connector corrodes", "PART: connector corrodes ?> fire")
+        self.holds(may)
+        self.assertEqual(row(may)["evidence"], "POSSIBLE CAUSE")
+        self.refused(may, "label says", evidence="CAUSE")
+        said = draw("water: a leak => PART: connector corrodes", "PART: connector corrodes ?> fire")
+        self.assertEqual(row(said)["evidence"], "CAUSE")
+        self.assertEqual(row(may + draw("make: no seal => PART: connector corrodes"))["evidence"], "CAUSE")
+        # one MAY anywhere on the only way in is enough, wherever it stands
+        self.assertEqual(FA.label(draw("input: software ?> solder voids", "solder voids => PART: chip burns",
+                                       "PART: chip burns => stop")), "POSSIBLE CAUSE")
+        self.assertEqual(FA.label(draw("VOID => rust", "rust => PART: pin breaks", "input: shock ?> PART: pin breaks",
+                                       "PART: pin breaks => stop")), "CAUSE")
+        # a guard cannot make a possible cause sure, and an unread MAY is still unread
+        self.assertEqual(FA.label(may + draw("guard: no fuse => PART: connector corrodes")), "POSSIBLE CAUSE")
+        self.refused(may, "unread counted as read", source=UNREAD)
 
     def test_agreement_read_as_proof(self):
         one = draw("VOID => ice", *(f"ice => gauge: speed {n}" for n in (1, 2, 3)))

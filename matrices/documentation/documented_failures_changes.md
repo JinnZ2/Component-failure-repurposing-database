@@ -1706,3 +1706,31 @@ Why: Quote and threshold match. The record linked is one of the products, 85 uni
 - ELM-026: Mechanical part only: the grease seal and bearing of a helicopter drive clutch. The report names no motor, generator or electrical part. The facts in the row match the report. Moved on the owner's word, 2026-12-24.
 - STO-019: No damaged part. The report, read whole, traces the resets to two wrong settings in the operating system; the flash memory was full, not faulty. Moved on the owner's word, 2026-12-24; now SW-027 in the software table.
 - STO-026: No damaged part. The bulletin, read whole, says the drive may have been formatted wrongly at the factory; formatting it again is the repair. Moved on the owner's word, 2026-12-24; now SW-028 in the software table.
+
+## After two outside looks at the arrows, 2026-12-30
+
+Gemini (20 rows, HOLD) and GPT (24 rows, REVIEW_FAIL) each read the arrows at commit a712a42. Claude checked their points at the reports.
+Labels that moved: 26 rows from CAUSE to POSSIBLE CAUSE, and two rows split.
+
+| row | what changed | who saw it |
+|---|---|---|
+| CAP-022, CAP-049 | one drawing held two incidents on two platforms; now two rows | Gemini and GPT |
+| ELM-027, ELM-033 | the debris is tied to the valve, not to its coil; now two rows, and the coil row says FAILED HERE | Gemini and GPT |
+| FBL-003 | "walkers step wider" is not in the article. It says they fall into step with the deck. The ring still closes | GPT |
+| CAP-023 | calibration was lost with the capacitance, not shown for the resistance; the heating ring is drawn | GPT |
+| RES-009 | the finding's other factors were missing: design, air line, wrong fuse | GPT |
+| SEN-033 | "salt" came from the name of the region; the letter says water | GPT |
+| SEN-023 | two quotes are in the linked test report, not on the page; the pressure pulses had cracked the diaphragm first | Gemini; Claude |
+| CON-005 | pins known to be weak against a short circuit; power coming on is stated, not tied | Gemini; GPT |
+| CAP-017 | gas gathering in the case, and nothing fitted against it | Gemini and GPT |
+| TRN-012 | "heat cannot leave" was skipped; high load stays NOT TIED | Gemini |
+| RES-018 | the pilot's fuel decision stands between the gauge and the empty tank | Gemini and GPT |
+| IND-002, DIO-018 | VOID drawn behind the foreign object and behind the bad insulation; both coils had to fail | GPT; Gemini |
+| RES-026 | the boards failed; that a voltage drop did it is only "can cause" | GPT kept CAUSE; Claude |
+
+Points that did not hold: SEN-033 is not FAILED HERE, since the letter says the housing "may crack ... and allow water to enter", and
+failures were reported; RES-009, that the fire is not tied, since the finding ties it to the resistor's failure, though not to the melting;
+STO-024, that age alone stands as the cause, since the arrow is the count of writes.
+
+Left open, PROPOSED by GPT: two columns, one for what pushed and one for what guarded, so that a protection which kept switching (TRN-020)
+can be both. GPT did not open 26 of the 50 rows it was asked first, and Gemini 30.

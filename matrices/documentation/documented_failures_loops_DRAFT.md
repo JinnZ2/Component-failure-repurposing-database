@@ -9,8 +9,8 @@ Every part can work and the loop can still fail. That is what the other tables h
 Extra columns: `sense`, `compare`, `act`, `delay`, `also_in_loop` (a person, a crowd, a second machine) and `any_part_failed`.
 
 The labels come from the arrows, as in every table. A row is a loop when its own arrows leave the part and come back to it.
-Rings the arrows close: FBL-001, FBL-003. The checker works that out again each time.
-The other four are here because the source, or the first draft, called them loops. Their arrows do not come back yet.
+Rings the arrows close: CAP-023, FBL-001, FBL-003. The checker works that out again each time.
+CAP-023 sits in the capacitor table: a part that dries, heats and dries faster. The other four rows here are here because the source, or the first draft, called them loops. Their arrows do not come back yet.
 
 ## Counts (computed from the 6 CSV rows by tools/check_documented_failures.py)
 

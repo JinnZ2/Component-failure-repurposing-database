@@ -13,17 +13,17 @@ Suggested placement: `matrices/documented_failures_electromechanical.csv` and
 Family: the four electromechanical specs in `components/electromechanical/`
 (motors, relays, solenoids, switches). Same columns and evidence labels.
 
-## Counts (computed from the 31 CSV rows by tools/check_documented_failures.py)
+## Counts (computed from the 32 CSV rows by tools/check_documented_failures.py)
 
-By evidence: FAILED HERE 15 · CAUSE 14 · FAILURE FOUND 2.
+By evidence: FAILED HERE 16 · CAUSE 11 · POSSIBLE CAUSE 3 · FAILURE FOUND 2.
 
-By conditions: named 13 · VOID 6 · NOT TIED 5 · NOT READ 4 · VOID behind a state 3.
+By conditions: named 14 · VOID 6 · NOT TIED 5 · NOT READ 4 · VOID behind a state 3.
 
-By source: NTSB 11 · NRC LER 8 · NHTSA 6 · AAIB 1 · ATSB 1 · Engineering Failure Analysis (journal) 1 · NHTSA TSB 1 · NRC 30-day report 1 · Technical Safety BC 1.
+By source: NTSB 12 · NRC LER 8 · NHTSA 6 · AAIB 1 · ATSB 1 · Engineering Failure Analysis (journal) 1 · NHTSA TSB 1 · NRC 30-day report 1 · Technical Safety BC 1.
 
-By group: relay 18 · solenoid 6 · motor / generator 5 · switch / contactor 2.
+By group: relay 18 · solenoid 7 · motor / generator 5 · switch / contactor 2.
 
-By check: CONFIRMED 17 · CORRECTED 8 · NOT REACHED 4 · COPY ONLY 1 · PARTLY 1.
+By check: CONFIRMED 17 · CORRECTED 9 · NOT REACHED 4 · COPY ONLY 1 · PARTLY 1.
 
 ## Failure modes seen (DERIVED)
 
@@ -48,7 +48,7 @@ Motors / generators
 - uncontained generator rotor failure (NTSB ENG17IA017)
 
 Solenoids
-- valve jammed with debris; coil failed electrically (NTSB MAB-15/25)
+- valve jammed with debris (ELM-027); its coil failed electrically, reason not stated (ELM-033; both NTSB MAB-15/25)
 - wrong solenoid type -> overheating and fatigue (ATSB MO-2022-001)
 - damaged O-ring -> ammonia release (TSBC)
 - short between coils (NTSB IAD01IA019)

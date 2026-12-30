@@ -27,7 +27,7 @@ KINDS = set(fa.KINDS)
 ANY_PART_FAILED = {"YES", "YES (software)", "NO", "VOID"}
 COLUMNS = ["case_id", "subtype", "failure_mode", "event_summary", "source", "report_id",
            "year", "country", "evidence", "report_phrase", "url"]
-INDEX_LABELS = ("CAUSE", "FAILED HERE", "FAILURE FOUND", "ALLEGED", "CONTEXT", "HAZARD", "STUDY",
+INDEX_LABELS = ("CAUSE", "POSSIBLE CAUSE", "FAILED HERE", "FAILURE FOUND", "ALLEGED", "CONTEXT", "HAZARD", "STUDY",
                 "DEFECT ONLY", "CLEARED")
 EVIDENCE = set(INDEX_LABELS)
 STATUS = {"CONFIRMED", "CORRECTED", "PARTLY", "COPY ONLY", "NOT REACHED"}
@@ -132,7 +132,8 @@ def main():
         if case not in checks or case not in autopsy:
             problems.append(f"{case}: no check row or no autopsy row")
             continue
-        problems += [f"{case}: {p}" for p in arrow_problems(r, arrows.get(case), "also_in_loop" in r)]
+        problems += [f"{case}: {p}" for p in 
+                     arrow_problems(r, arrows.get(case), "also_in_loop" in r or case in fa.RINGS_STATED)]
         if (r["conditions_source"] == "nothing read" or "not opened" in r["conditions_source"]) != \
                 (checks[case]["status"] == "NOT REACHED"):
             problems.append(f"{case}: conditions_source and check status disagree on whether it was read")

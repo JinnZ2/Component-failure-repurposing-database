@@ -17,7 +17,7 @@ evidence labels as the capacitor file.
 
 ## Counts (computed from the 57 CSV rows by tools/check_documented_failures.py)
 
-By evidence: FAILED HERE 31 · CAUSE 10 · HAZARD 9 · CONTEXT 3 · FAILURE FOUND 3 · CLEARED 1.
+By evidence: FAILED HERE 31 · HAZARD 9 · CAUSE 8 · CONTEXT 3 · FAILURE FOUND 3 · POSSIBLE CAUSE 2 · CLEARED 1.
 
 By conditions: VOID 24 · named 16 · NOT TIED 10 · NOT READ 7.
 

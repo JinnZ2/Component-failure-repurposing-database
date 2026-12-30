@@ -17,7 +17,7 @@ labels as the other two files.
 
 ## Counts (computed from the 29 CSV rows by tools/check_documented_failures.py)
 
-By evidence: CAUSE 11 · FAILED HERE 10 · FAILURE FOUND 4 · CONTEXT 2 · DEFECT ONLY 1 · HAZARD 1.
+By evidence: CAUSE 10 · FAILED HERE 10 · FAILURE FOUND 4 · CONTEXT 2 · DEFECT ONLY 1 · HAZARD 1 · POSSIBLE CAUSE 1.
 
 By conditions: named 12 · VOID 10 · NOT TIED 3 · VOID behind a state 3 · NOT READ 1.
 

@@ -15,7 +15,7 @@ edge connectors, pin headers). Same columns and evidence labels.
 
 ## Counts (computed from the 31 CSV rows by tools/check_documented_failures.py)
 
-By evidence: CAUSE 17 · FAILED HERE 6 · STUDY 4 · FAILURE FOUND 2 · CONTEXT 1 · DEFECT ONLY 1.
+By evidence: CAUSE 10 · POSSIBLE CAUSE 7 · FAILED HERE 6 · STUDY 4 · FAILURE FOUND 2 · CONTEXT 1 · DEFECT ONLY 1.
 
 By conditions: named 21 · NOT TIED 4 · NOT READ 3 · VOID 2 · VOID behind a state 1.
 

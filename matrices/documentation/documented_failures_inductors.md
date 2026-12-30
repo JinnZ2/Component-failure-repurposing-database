@@ -23,7 +23,7 @@ inductor/transformer failure studies.
 
 ## Counts (computed from the 16 CSV rows by tools/check_documented_failures.py)
 
-By evidence: CAUSE 9 · FAILED HERE 4 · CONTEXT 1 · FAILURE FOUND 1 · STUDY 1.
+By evidence: CAUSE 6 · FAILED HERE 4 · POSSIBLE CAUSE 3 · CONTEXT 1 · FAILURE FOUND 1 · STUDY 1.
 
 By conditions: named 10 · NOT READ 3 · VOID 2 · NOT TIED 1.
 

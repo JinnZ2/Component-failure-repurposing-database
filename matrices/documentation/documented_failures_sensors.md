@@ -15,7 +15,7 @@ optical, pressure, temperature). Same columns and evidence labels.
 
 ## Counts (computed from the 37 CSV rows by tools/check_documented_failures.py)
 
-By evidence: FAILED HERE 13 · CAUSE 12 · STUDY 5 · CONTEXT 3 · FAILURE FOUND 3 · DEFECT ONLY 1.
+By evidence: FAILED HERE 13 · CAUSE 9 · STUDY 5 · CONTEXT 3 · FAILURE FOUND 3 · POSSIBLE CAUSE 3 · DEFECT ONLY 1.
 
 By conditions: named 19 · VOID 13 · NOT TIED 3 · VOID behind a state 2.
 

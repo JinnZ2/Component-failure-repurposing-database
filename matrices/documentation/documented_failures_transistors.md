@@ -15,7 +15,7 @@ power, RF, switching). Same columns and evidence labels.
 
 ## Counts (computed from the 23 CSV rows by tools/check_documented_failures.py)
 
-By evidence: CAUSE 11 · FAILED HERE 7 · STUDY 3 · CONTEXT 1 · DEFECT ONLY 1.
+By evidence: CAUSE 8 · FAILED HERE 7 · POSSIBLE CAUSE 3 · STUDY 3 · CONTEXT 1 · DEFECT ONLY 1.
 
 By conditions: named 13 · VOID 4 · NOT READ 3 · NOT TIED 3.
 

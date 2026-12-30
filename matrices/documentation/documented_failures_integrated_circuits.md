@@ -16,7 +16,7 @@ Same columns and evidence labels.
 
 ## Counts (computed from the 17 CSV rows by tools/check_documented_failures.py)
 
-By evidence: FAILED HERE 8 · STUDY 5 · CAUSE 4.
+By evidence: FAILED HERE 8 · STUDY 5 · CAUSE 2 · POSSIBLE CAUSE 2.
 
 By conditions: named 8 · VOID 5 · NOT READ 3 · NOT TIED 1.
 
