@@ -210,3 +210,12 @@ Upstream copy of [JinnZ2/cyclic-programming](https://github.com/JinnZ2/cyclic-pr
 - [README.md](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/vendor/cyclic/README.md)
 - [UPSTREAM.json](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/vendor/cyclic/UPSTREAM.json)
 - [cyclic_interpreter.py](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/vendor/cyclic/cyclic_interpreter.py)
+
+---
+
+## Study leads
+- [study_leads.md](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/study_leads.md)
+- [matrices/study_leads.csv](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/matrices/study_leads.csv)
+- [matrices/feasibility_samples.csv](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/matrices/feasibility_samples.csv)
+- [matrices/explanation_gaps.csv](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/matrices/explanation_gaps.csv)
+- [tools/check_study_leads.py](https://raw.githubusercontent.com/JinnZ2/Component-failure-repurposing-database/main/tools/check_study_leads.py)
