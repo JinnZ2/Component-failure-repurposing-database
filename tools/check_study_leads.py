@@ -19,16 +19,27 @@ Rules, in the order the checker applies them:
     7. a quote is present where the table rests on one, and it is the source's own words
     8. a person is named as the owner or as JinnZ2, never otherwise
     9. an explanation-gap row is marked as a reading, so it is never read as a scope edge
+   10. a lead with no conditions states no cause anywhere in the row: not beside FAILED HERE,
+       not in Stopped here, not in Status. Blaming a part without the conditions that led to it
+       would be negligent reasoning, so the row says FAILED HERE and leaves the cause VOID
+   11. a lead's second stop kind is VOID or one of the six, and not a repeat of the first
+   12. Stopped here is marked as the file's own result or as a reading, and a reading
+       carries the exception the file states
+   13. a quote is not cut short: no trailing ellipsis in a quote or trace cell
 """
 import csv
 import re
 import sys
 from pathlib import Path
 
-LEAD_FIELDS = ["Id", "Repo", "Path", "Lines", "Commit", "Lead", "Tried", "Stopped here", "Conditions", "Stop kind", "May still be good for", "Next experiment", "What would settle it", "Still missing", "Status"]
+LEAD_FIELDS = ["Id", "Repo", "Path", "Lines", "Commit", "Lead", "Tried", "Stopped here", "Stopped here is", "Exception the file states", "Conditions", "Stop kind", "Second stop kind", "May still be good for (PROPOSED)", "Next experiment", "What would settle it", "Figures not in the cited file", "Still missing", "Status"]
 FEAS_FIELDS = ["Id", "Repo", "Path", "Lines", "Commit", "Sample", "The curious thing", "One way it could be done", "Scope of that way", "Where it stops", "What new evidence replaces it", "Method could be reused for", "Next experiment", "Basis", "Status"]
 GAP_FIELDS = ["Id", "Repo", "Path", "Lines", "Commit", "Reads as", "What reads small", "Quote", "Why that reads small", "Trace left by the earlier run", "Trace path", "Trace lines", "Trace quote", "Where building starts", "Open question for the owner", "Status"]
 
+STOPPED_IS = {"the file's own result", "my reading of it"}
+# Causal language. A cause may only stand where the conditions that led to it stand with it.
+CAUSE = re.compile(r"\b(because|caused by|the cause of|due to|owing to|resulted from|results from|led to|root cause|stems from|brought about by|on account of|to blame|explained by)\b", re.I)
+CUT = re.compile(r"(\u2026|\.\.\.)\s*$")
 STOP_KINDS = {"REFUTED_HERE", "NO_GENERALIZE", "NO_SUPPORT_FOUND", "UNMEASURED", "NOT_BUILT", "SUPERSEDED"}
 READS = {"LIST", "ENUM", "YES_NO", "SEQUENCE", "ONE_NUMBER", "FROZEN_CONSTANT", "STUB"}
 STATUS = re.compile(r"(OBSERVED|DERIVED|PROPOSED|OWED|FAILED HERE|EXPLANATION GAP\?)(?=$|\s*[(;,])")
@@ -66,18 +77,41 @@ def problems(rows, header, fields, kind):
         if kind == "lead":
             if (row.get("Stop kind") or "").strip() not in STOP_KINDS:
                 out.append("%s: Stop kind %r is not one of the six" % (where, row.get("Stop kind")))
-            if (row.get("Conditions") or "").strip() == "VOID" and "FAILED HERE" not in status:
+            conditions = (row.get("Conditions") or "").strip()
+            no_conditions = conditions == "VOID" or conditions.lower() in BLANK
+            if no_conditions and "FAILED HERE" not in status:
                 out.append("%s: no conditions recorded, so Status says FAILED HERE, not a cause" % where)
-            if (row.get("Conditions") or "").strip() != "VOID" and "FAILED HERE" in status:
+            if not no_conditions and "FAILED HERE" in status:
                 out.append("%s: conditions are recorded, so FAILED HERE does not belong in Status" % where)
+            if no_conditions:
+                # rule 10: with no conditions, no cell of the row may state a cause,
+                # whether it stands beside FAILED HERE or only in Stopped here.
+                for field in ("Stopped here", "Status", "Conditions", "Exception the file states"):
+                    found = CAUSE.search(row.get(field) or "")
+                    if found:
+                        out.append("%s: %s states a cause (%r) with no conditions recorded; say FAILED HERE and leave the cause VOID"
+                                   % (where, field, found.group(1)))
+            second = (row.get("Second stop kind") or "").strip()
+            if second != "VOID" and second not in STOP_KINDS:
+                out.append("%s: Second stop kind %r is not VOID or one of the six" % (where, second))
+            if second != "VOID" and second == (row.get("Stop kind") or "").strip():
+                out.append("%s: Second stop kind repeats the first; a row needs two kinds only when two apply" % where)
+            stopped_is = (row.get("Stopped here is") or "").strip()
+            if stopped_is not in STOPPED_IS:
+                out.append("%s: Stopped here is %r; write the file's own result or my reading of it" % (where, stopped_is))
+            if stopped_is == "my reading of it" and (row.get("Exception the file states") or "").strip() == "VOID":
+                out.append("%s: Stopped here is a reading, so Exception the file states cannot be VOID" % where)
         if kind == "gap":
             if (row.get("Reads as") or "").strip() not in READS:
                 out.append("%s: Reads as %r is not one of the seven shapes" % (where, row.get("Reads as")))
             if "EXPLANATION GAP?" not in status:
                 out.append("%s: Status must say EXPLANATION GAP?, so the row is not read as a scope edge" % where)
             for field in ("Quote", "Trace quote"):
-                if len((row.get(field) or "").strip()) < 8:
+                value = (row.get(field) or "").strip()
+                if len(value) < 8:
                     out.append("%s: %s is too short to be the source's own words" % (where, field))
+                if CUT.search(value):
+                    out.append("%s: %s is cut short; a quote is the source's own words, whole" % (where, field))
         for field in fields:
             value = row.get(field) or ""
             for name, pattern in PRIVATE.items():

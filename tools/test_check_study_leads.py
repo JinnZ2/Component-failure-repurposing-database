@@ -1,4 +1,4 @@
-"""Run: python3 -I tools/test_check_study_leads.py . Standard library only."""
+"""Run: python3 -I tools/test_check_study_leads.py   Standard library only."""
 import importlib.util
 import unittest
 from pathlib import Path
@@ -12,9 +12,10 @@ SHA = "0123456789abcdef0123456789abcdef01234567"
 LEAD = dict(zip(c.LEAD_FIELDS, [
     "SL-1a2b3c4d", "Some-repo", "docs/notes.md", "10-12", SHA,
     "a strut that clicks over", "it was simulated", "the lead died out at one damping",
-    "damping 0.1 to 0.5, simulation only", "REFUTED_HERE",
+    "the file's own result", "VOID",
+    "damping 0.1 to 0.5, simulation only", "REFUTED_HERE", "VOID",
     "the warning itself, PROPOSED", "squeeze a springy strip and tap it",
-    "one bench run with a matched control", "VOID", "OBSERVED (read in the repo)"]))
+    "one bench run with a matched control", "VOID", "VOID", "OBSERVED (read in the repo)"]))
 FEAS = dict(zip(c.FEAS_FIELDS, [
     "FS-1a2b3c4d", "Some-repo", "README.md", "5-9", SHA,
     "water out of dry air", "drinking water where no dew forms", "salt soaks up vapour at night, sun drives it off",
@@ -97,6 +98,70 @@ class Gaps(unittest.TestCase):
 
     def test_a_shape_outside_the_seven_is_caught(self):
         self.assertTrue(found(GAP, c.GAP_FIELDS, "gap", **{"Reads as": "SMALL"}))
+
+
+class Cause(unittest.TestCase):
+    """A cause may only stand where the conditions that led to it stand with it."""
+
+    def test_a_cause_beside_failed_here_is_caught(self):
+        out = found(LEAD, c.LEAD_FIELDS, "lead", Conditions="VOID",
+                    Status="FAILED HERE, caused by the thin oxide")
+        self.assertTrue(any("states a cause" in line for line in out), out)
+
+    def test_a_cause_only_in_stopped_here_is_caught(self):
+        out = found(LEAD, c.LEAD_FIELDS, "lead", Conditions="VOID",
+                    **{"Stopped here": "the run ended because the seed drifted",
+                       "Status": "FAILED HERE, cause VOID"})
+        self.assertTrue(any("states a cause" in line for line in out), out)
+
+    def test_blank_conditions_raise_the_failed_here_rule_too(self):
+        out = found(LEAD, c.LEAD_FIELDS, "lead", Conditions="")
+        self.assertTrue(any("FAILED HERE" in line for line in out), out)
+        self.assertTrue(any("is empty" in line for line in out), out)
+
+    def test_no_conditions_with_the_cause_void_passes(self):
+        self.assertEqual([], found(LEAD, c.LEAD_FIELDS, "lead", Conditions="VOID",
+                                   **{"Stopped here": "no run is recorded",
+                                      "Status": "FAILED HERE, cause VOID"}))
+
+    def test_a_cause_beside_recorded_conditions_passes(self):
+        self.assertEqual([], found(LEAD, c.LEAD_FIELDS, "lead",
+                                   **{"Stopped here": "it stopped because the damping was held at 0.1"}))
+
+
+class SecondKind(unittest.TestCase):
+    def test_a_second_kind_outside_the_six_is_caught(self):
+        self.assertTrue(found(LEAD, c.LEAD_FIELDS, "lead", **{"Second stop kind": "GAVE_UP"}))
+
+    def test_a_second_kind_that_repeats_the_first_is_caught(self):
+        self.assertTrue(found(LEAD, c.LEAD_FIELDS, "lead", **{"Second stop kind": "REFUTED_HERE"}))
+
+    def test_two_kinds_that_differ_pass(self):
+        self.assertEqual([], found(LEAD, c.LEAD_FIELDS, "lead", **{"Second stop kind": "UNMEASURED"}))
+
+
+class StoppedHereIs(unittest.TestCase):
+    def test_an_unknown_value_is_caught(self):
+        self.assertTrue(found(LEAD, c.LEAD_FIELDS, "lead", **{"Stopped here is": "probably right"}))
+
+    def test_a_reading_with_no_exception_is_caught(self):
+        out = found(LEAD, c.LEAD_FIELDS, "lead", **{"Stopped here is": "my reading of it"})
+        self.assertTrue(any("Exception the file states" in line for line in out), out)
+
+    def test_a_reading_with_the_exception_passes(self):
+        self.assertEqual([], found(LEAD, c.LEAD_FIELDS, "lead",
+                                   **{"Stopped here is": "my reading of it",
+                                      "Exception the file states": "the file adds: holds at 19 of 20 seeds"}))
+
+
+class Quotes(unittest.TestCase):
+    def test_a_quote_cut_short_is_caught(self):
+        out = found(GAP, c.GAP_FIELDS, "gap", **{"Trace quote": "Higher curvature -> faster decay..."})
+        self.assertTrue(any("cut short" in line for line in out), out)
+
+    def test_a_whole_quote_passes(self):
+        self.assertEqual([], found(GAP, c.GAP_FIELDS, "gap",
+                                   **{"Trace quote": "Higher curvature (tight spiral) -> faster decay"}))
 
 
 class People(unittest.TestCase):
