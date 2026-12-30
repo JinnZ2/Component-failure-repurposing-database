@@ -94,6 +94,8 @@ page      steps 6 and 7; the OWED shapes; satellites as a count, not a rate
 table     Eastern 855: two mechanics, not one hand. The first version was wrong
           lime for lemon: two conditions instead of one
           Silver Bridge: new row
+          2003 blackout, three lines and trees: new row, 2026-12-29. Drafted by
+          Perplexity (GLM, self-report), corrected by Claude at the report. No outside look yet
           Eastern 855 and Silver Bridge, after Grok's look: the causes the NTSB names,
           which Claude's rows had left out
           fallback channels: supply not written, instead of one board
