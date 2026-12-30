@@ -35,11 +35,17 @@ A row leaves this table by moving up the ladder, not by being deleted.
 Repo, Path, Lines, Commit     where it lives, at a revision that can be read again
 Tried                         what was attempted
 Stopped here                  where it stopped, as observed, with the numbers
+Stopped here is               the file's own result, or my reading of it
+Exception the file states     the exception the file records beside its own result
 Conditions                    the scope edge: what was held, and at what value
 Stop kind                     one of six, below
-May still be good for         PROPOSED, every time, by the rule of this page
+Second stop kind              the second of the six where two apply at once, else VOID
+May still be good for (PROPOSED)
+                              PROPOSED, every time, by the rule of this page
 Next experiment               the one that would settle where it fits
 What would settle it          the reading or source that decides
+Figures not in the cited file where a number came from, when the cited file does not
+                              state it: another file, my own run, or worked out here
 Still missing                 VOID where nobody has recorded it
 ```
 
@@ -48,19 +54,28 @@ stays PROPOSED until the next experiment is run.
 
 **A row with no conditions recorded says FAILED HERE, not a cause.** Blaming a part, a
 method or a model without the conditions that led to it is a hole in the reasoning, so
-the checker refuses any other status on such a row. Of the 93 rows, every one carries
-its conditions.
+the checker refuses any other status on such a row. Of the 93 rows, 91 carry their
+conditions; two record none, say FAILED HERE, and leave the cause VOID.
+
+**A cause is never written beside FAILED HERE.** The checker reads the row for causal
+language as well, so a cause cannot slip in through Stopped here or through the status
+while the conditions stay VOID.
 
 ## The six stop kinds, kept apart on purpose
 
-| Kind | What it means | Rows |
-|---|---|---|
-| `REFUTED_HERE` | it was tested in its own setting and did not hold | 44 |
-| `NO_GENERALIZE` | it held where it was built and not where it was carried | 14 |
-| `NO_SUPPORT_FOUND` | a search found nothing, which is not the same as finding nothing is there | 6 |
-| `UNMEASURED` | nobody has taken the reading; the question is open, not answered | 25 |
-| `NOT_BUILT` | the design stands and no apparatus exists | 3 |
-| `SUPERSEDED` | something later replaced it, and the earlier form still holds information | 1 |
+| Kind | What it means | First | Second |
+|---|---|---|---|
+| `REFUTED_HERE` | it was tested in its own setting and did not hold | 47 | 6 |
+| `NO_GENERALIZE` | it held where it was built and not where it was carried | 12 | 1 |
+| `NO_SUPPORT_FOUND` | a search found nothing, which is not the same as finding nothing is there | 4 | 3 |
+| `UNMEASURED` | nobody has taken the reading; the question is open, not answered | 26 | 9 |
+| `NOT_BUILT` | the design stands and no apparatus exists | 3 | 4 |
+| `SUPERSEDED` | something later replaced it, and the earlier form still holds information | 1 | 2 |
+
+Twenty-five rows carry two kinds at once, because two of the six apply to one row: part
+of it was refuted where it ran and another part was never measured, and rolling the two
+into one word loses whichever is left. The second kind goes in its own column, so each
+kind keeps its own meaning.
 
 Does not generalise, no support found and unmeasured are three different states. Rolling
 them into one word is how a question that nobody asked becomes a question that was
@@ -87,9 +102,11 @@ Each of these needs a bench, a kitchen or a phone, not a facility.
 5. **`FS-3ca988c3`, a 10 cm board photographed at low sun.** The sample says a 10 cm edge
    throws a shadow over half a metre for roughly the first 40 minutes after sunrise. A
    board, a phone and one sunrise test it.
-6. **`SL-5545ddae`, one extra step in a pattern finder.** It reads a plain three-step beat
-   as two states at every length. Splitting a state when its members lead to different
-   next symbols is a few lines, and the five known-answer sources are already there.
+6. **`SL-5545ddae`, the three cases the pattern finder got worse at.** The step that
+   fixed the three-step beat is already in the repository, and its own addendum records
+   three regressions beside the fix: the even process gets worse, and coin and golden
+   mean overfit at the longest history length. Rerunning those three at a larger sample
+   says whether the fix traded them away or the sample was short.
 
 ## Feasibility samples
 
@@ -212,10 +229,40 @@ not reached     3 private repositories; most unmerged branches; closed pull requ
 Not reached is not empty. The 145 branches with no pull request were listed but not
 opened, and a first look says several carry work that main does not have.
 
+## What the first review changed
+
+A second family read the tables at commit `b889625a` and returned REVIEW_FAIL. Every
+point it made was checked against the sources again here, and all of them held. The
+same check was then run over all 93 rows, not only the 12 it drew. The counts:
+
+```
+conditions that stated something the cited file does not        28 rows, rewritten
+Stopped here that was a reading, not the file's own result       18 rows, marked, with
+                                                                 the exception recorded
+stop kinds that rolled two of the six into one                   25 rows, split
+next experiments that could come back positive either way         29 rows, rewritten
+figures the cited file does not state                            17 rows, where each
+                                                                 came from is now named
+traces flattened, cut at 300 characters, or with the dash
+  changed                                                        43 quote cells, now
+                                                                 the source's own bytes
+rows with at least one of the above                              59 of 93
+```
+
+Four rows were wrong, not merely loose, and are corrected: a p-value pinned to the wrong
+run, a target called met by one case when the same run meets it with two, a tolerance
+rounded from the file's own figure, and a result whose replacement was already recorded
+in the same file.
+
+The checker now catches what it only promised before: a cause written beside FAILED HERE,
+a cause written only in Stopped here while the conditions stay VOID, blank conditions, a
+second stop kind that repeats the first, a reading with no exception recorded, and a
+quote cut short.
+
 ## Notes for review
 
 - Every quote in the three tables was checked against the file at the revision named in
-  the row, by script, before this page was written.
+  the row, by script, before this page was written, and again after the review above.
 - `Next experiment` is written so that one person with a phone, a kitchen or a small
   bench can run it. Where that is not possible, the row says what instrument it needs.
 - The `Status` column says how the stop was seen: read in the repository, or run here.
